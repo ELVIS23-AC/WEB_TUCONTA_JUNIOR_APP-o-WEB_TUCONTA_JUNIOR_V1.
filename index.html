@@ -2085,6 +2085,10 @@
         white-space: nowrap;
         flex-shrink: 0;
       }
+
+      .tcj-calc-stage {
+        scroll-margin-top: 95px;
+      }
     }
 
     @media (max-width: 860px) {
@@ -2156,7 +2160,7 @@
       </div>
 
       <div class="tcj-item-menu tcj-item-menu--four" role="tablist" aria-label="Elegir calculadora">
-        <button type="button" class="tcj-item-btn" data-calc="rus" role="tab" aria-selected="false">
+        <button type="button" class="tcj-item-btn is-selected" data-calc="rus" role="tab" aria-selected="true">
           <span class="tcj-item-btn__icon" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="12" y2="13"/><line x1="7" y1="17" x2="10" y2="17"/></svg>
           </span>
@@ -2176,7 +2180,7 @@
           </span>
         </button>
 
-        <button type="button" class="tcj-item-btn is-selected" data-calc="r4" role="tab" aria-selected="true">
+        <button type="button" class="tcj-item-btn" data-calc="r4" role="tab" aria-selected="false">
           <span class="tcj-item-btn__icon" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
           </span>
@@ -2198,7 +2202,7 @@
       </div>
 
       <!-- Escenario Nuevo RUS -->
-      <div id="stage-rus" class="tcj-calc-stage" hidden>
+      <div id="stage-rus" class="tcj-calc-stage">
         <article class="tcj-console">
           <div class="tcj-console__left">
             <div class="tcj-console__head">
@@ -2264,7 +2268,7 @@
       </div>
 
       <!-- Escenario Renta 4ta Categoría (Recibos por Honorarios) -->
-      <div id="stage-r4" class="tcj-calc-stage">
+      <div id="stage-r4" class="tcj-calc-stage" hidden>
         <article class="tcj-console">
           <div class="tcj-console__left">
             <div class="tcj-console__head">
@@ -2752,6 +2756,9 @@
             b.setAttribute('aria-selected', String(sel));
           });
           Object.entries(calcStages).forEach(([k, el]) => { el.hidden = k !== target; });
+          if (window.matchMedia('(max-width: 768px)').matches && calcStages[target]) {
+            calcStages[target].scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
         });
       });
 
