@@ -2069,6 +2069,24 @@
       transform: translateY(-1px);
     }
 
+    @media (max-width: 768px) {
+      .tcj-nav-tabs {
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+
+      .tcj-nav-tabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      .tcj-nav-tab {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+    }
+
     @media (max-width: 860px) {
       .tcj-item-menu, .tcj-item-menu--two, .tcj-emp-traits, .tcj-console, .tcj-test-console, .tcj-test-opts--two, .tcj-test-subchoice__btns, .tcj-igv-pair, .tcj-lib-row, .tcj-lib-books, .tcj-cron-top, .tcj-serv-grid {
         grid-template-columns: 1fr;
@@ -2712,6 +2730,7 @@
           Object.entries(mainViews).forEach(([k, el]) => {
             el.hidden = k !== key;
           });
+          if (window.matchMedia('(max-width: 768px)').matches) btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
         });
       });
 
