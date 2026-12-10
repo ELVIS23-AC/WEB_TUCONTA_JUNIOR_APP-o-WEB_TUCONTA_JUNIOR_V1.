@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Empresarial | TuConta Junior</title>
+  <link rel="stylesheet" href="guia-empresarial.css" />
+</head>
+<body class="tcj-guia-page">
+  <header class="tcj-guia-header">
+    <div class="tcj-guia-header__inner">
+      <a href="../../index.html" class="tcj-guia-brand" aria-label="TuConta Junior - Inicio">
+        <span class="tcj-guia-brand__crest">
+          <img src="../../ASSETS/logo.png" alt="TuConta Junior" class="tcj-guia-brand__logo" />
+        </span>
+        <span class="tcj-guia-brand__divider" aria-hidden="true"></span>
+        <span class="tcj-guia-brand__meta">
+          <span class="tcj-guia-brand__kicker">Plataforma Tributaria</span>
+          <span class="tcj-guia-brand__name">TuConta <em>Junior</em></span>
+        </span>
+      </a>
+      <a href="../../index.html" class="tcj-guia-back">← Inicio</a>
+    </div>
+  </header>
+
+  <!-- Bloque 100% encapsulado -->
+  <section id="tcj-guia-root" class="tcj-guia" aria-labelledby="tcj-guia-heading">
+    <div class="tcj-guia__wrap">
+      <header class="tcj-guia__intro">
+        <span class="tcj-guia__eyebrow">Orientación Societaria y Contable</span>
+        <h1 id="tcj-guia-heading" class="tcj-guia__title">Guía Empresarial</h1>
+      </header>
+
+      <!-- Barra limpia de 3 pestañas superiores -->
+      <div class="tcj-guia__menu" role="tablist" aria-label="Secciones de Guía Empresarial">
+        <button type="button" class="tcj-guia__menu-item is-selected" data-guia-view="test" role="tab" aria-selected="true">
+          <span class="tcj-guia__menu-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </span>
+          <span class="tcj-guia__menu-body">
+            <span class="tcj-guia__menu-tag">Diagnóstico SUNAT</span>
+            <span class="tcj-guia__menu-name">Test de Régimen</span>
+          </span>
+        </button>
+
+        <button type="button" class="tcj-guia__menu-item" data-guia-view="empresas" role="tab" aria-selected="false">
+          <span class="tcj-guia__menu-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="8" width="7" height="13" rx="1"/><line x1="6" y1="7" x2="7" y2="7"/><line x1="6" y1="11" x2="7" y2="11"/><line x1="17" y1="12" x2="18" y2="12"/><line x1="17" y1="16" x2="18" y2="16"/></svg>
+          </span>
+          <span class="tcj-guia__menu-body">
+            <span class="tcj-guia__menu-tag">Tipos de Empresas</span>
+            <span class="tcj-guia__menu-name">Formas Societarias</span>
+          </span>
+        </button>
+
+        <button type="button" class="tcj-guia__menu-item" data-guia-view="libros" role="tab" aria-selected="false">
+          <span class="tcj-guia__menu-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/><line x1="9" y1="11" x2="14" y2="11"/></svg>
+          </span>
+          <span class="tcj-guia__menu-body">
+            <span class="tcj-guia__menu-tag">Obligaciones SUNAT</span>
+            <span class="tcj-guia__menu-name">Libros Contables</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- SUB-VISTA 1 (ACTIVA POR DEFECTO): TEST DE RÉGIMEN EN 3 PASOS -->
+      <div id="tcj-guia-test" class="tcj-guia__panel">
+        <article class="tcj-test-console">
+          <div class="tcj-test-steps">
+            <!-- Paso 1 -->
+            <div class="tcj-test-step">
+              <div class="tcj-test-step__head">
+                <span class="tcj-test-step__num">Paso 1</span>
+                <h2 class="tcj-test-step__q">¿Cómo operarás tu negocio?</h2>
+              </div>
+              <div class="tcj-test-opts tcj-test-opts--two" role="radiogroup" aria-label="¿Cómo operarás tu negocio?">
+                <button type="button" class="tcj-test-opt" data-test-q="q1" data-test-val="pn" role="radio" aria-checked="false">
+                  Persona Natural con Negocio (RUC 10)
+                </button>
+                <button type="button" class="tcj-test-opt" data-test-q="q1" data-test-val="pj" role="radio" aria-checked="false">
+                  Persona Jurídica / Empresa (RUC 20: EIRL, SRL, SAC, etc.)
+                </button>
+              </div>
+            </div>
+
+            <!-- Paso 2 -->
+            <div class="tcj-test-step">
+              <div class="tcj-test-step__head">
+                <span class="tcj-test-step__num">Paso 2</span>
+                <h2 class="tcj-test-step__q">¿Cuál es tu proyección de ingresos o compras?</h2>
+              </div>
+              <div class="tcj-test-opts tcj-test-opts--two" role="radiogroup" aria-label="¿Cuál es tu proyección de ingresos o compras?">
+                <button type="button" class="tcj-test-opt" data-test-q="q2" data-test-val="m5k" role="radio" aria-checked="false">
+                  Hasta S/ 5,000 al mes
+                </button>
+                <button type="button" class="tcj-test-opt" data-test-q="q2" data-test-val="m8k" role="radio" aria-checked="false">
+                  De S/ 5,001 a S/ 8,000 al mes (máx. S/ 96,000/año)
+                </button>
+                <button type="button" class="tcj-test-opt" data-test-q="q2" data-test-val="a525k" role="radio" aria-checked="false">
+                  Más de S/ 8,000/mes hasta S/ 525,000 al año
+                </button>
+                <button type="button" class="tcj-test-opt" data-test-q="q2" data-test-val="a1700uit" role="radio" aria-checked="false">
+                  Más de S/ 525,000 hasta 1,700 UIT al año
+                </button>
+                <button type="button" class="tcj-test-opt tcj-test-opt--full" data-test-q="q2" data-test-val="nolimit" role="radio" aria-checked="false">
+                  Más de 1,700 UIT al año (sin límite)
+                </button>
+              </div>
+            </div>
+
+            <!-- Paso 3 -->
+            <div class="tcj-test-step">
+              <div class="tcj-test-step__head">
+                <span class="tcj-test-step__num">Paso 3</span>
+                <h2 class="tcj-test-step__q">¿Emitirás Factura o realizas actividades restringidas (transporte, construcción, servicios profesionales)?</h2>
+              </div>
+              <div class="tcj-test-opts tcj-test-opts--two" role="radiogroup" aria-label="¿Emitirás Factura o realizas actividades restringidas?">
+                <button type="button" class="tcj-test-opt" data-test-q="q3" data-test-val="boleta" role="radio" aria-checked="false">
+                  No, solo Boleta de Venta (comercio u oficio)
+                </button>
+                <button type="button" class="tcj-test-opt" data-test-q="q3" data-test-val="factura" role="radio" aria-checked="false">
+                  Sí, necesito Factura o realizo esas actividades
+                </button>
+              </div>
+
+              <!-- Aclarador contextual solo cuando aplica distinguir RER vs RMT (<= S/ 525,000 + Factura/restringida) -->
+              <div id="tcj-test-excl-wrap" class="tcj-test-subchoice" hidden>
+                <span class="tcj-test-subchoice__label">Precisa tu giro para afinar entre RER y RMT:</span>
+                <div class="tcj-test-subchoice__btns" role="radiogroup" aria-label="Tipo de actividad con factura">
+                  <button type="button" class="tcj-test-subbtn is-active" data-test-excl="no" role="radio" aria-checked="true">
+                    Comercio, industria o servicio general
+                  </button>
+                  <button type="button" class="tcj-test-subbtn" data-test-excl="si" role="radio" aria-checked="false">
+                    Actividad restringida (transporte, construcción, prof.)
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tarjeta derecha de resultado -->
+          <div id="tcj-test-result" class="tcj-test-result" aria-live="polite">
+            <div id="tcj-test-empty" class="tcj-test-empty">
+              <span id="tcj-test-progress" class="tcj-test-badge">0 de 3 pasos</span>
+              <h3 class="tcj-test-empty__title">Descubre tu régimen tributario ideal</h3>
+              <p class="tcj-test-empty__desc">Responde las 3 preguntas para ver el régimen SUNAT que corresponde a tu negocio.</p>
+            </div>
+
+            <div id="tcj-test-done" class="tcj-test-done" hidden>
+              <div class="tcj-test-done__top">
+                <span class="tcj-test-badge tcj-test-badge--ready">Régimen recomendado</span>
+                <button type="button" id="tcj-test-reset" class="tcj-test-reset">Reiniciar</button>
+              </div>
+              <strong id="tcj-test-reg-name" class="tcj-test-done__title"></strong>
+              <p id="tcj-test-reg-desc" class="tcj-test-done__desc"></p>
+              <div class="tcj-test-done__actions">
+                <button type="button" id="tcj-test-consult" class="tcj-test-consult">Consultar este régimen</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- SUB-VISTA 2: 5 FORMAS SOCIETARIAS -->
+      <div id="tcj-guia-empresas" class="tcj-guia__panel" hidden>
+        <div id="tcj-emp-tabs" class="tcj-guia__emp-tabs" role="tablist" aria-label="Seleccionar tipo de empresa"></div>
+        <div id="tcj-emp-stage" aria-live="polite"></div>
+      </div>
+
+      <!-- SUB-VISTA 3: LIBROS CONTABLES POR RÉGIMEN -->
+      <div id="tcj-guia-libros" class="tcj-guia__panel" hidden>
+        <div class="tcj-guia__regime-tabs" id="tcj-lib-regimes" role="tablist" aria-label="Seleccionar régimen tributario"></div>
+        <div id="tcj-lib-content" class="tcj-guia__lib-stage" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="guia-empresarial.js" defer></script>
+</body>
+</html>

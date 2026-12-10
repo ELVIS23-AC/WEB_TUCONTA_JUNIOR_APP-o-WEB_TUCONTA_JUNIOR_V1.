@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glosario Tributario | TuConta Junior</title>
+  <link rel="stylesheet" href="glosario.css" />
+</head>
+<body class="tcj-glosario-page">
+  <!-- Barra superior independiente para modo página dedicada -->
+  <header class="tcj-glosario-topbar">
+    <div class="tcj-glosario-topbar__inner">
+      <a href="../../index.html" class="tcj-glosario-brand" aria-label="TuConta Junior - Volver al inicio">
+        <img src="../../ASSETS/logo.png" alt="TuConta Junior" class="tcj-glosario-brand__logo" />
+        <span class="tcj-glosario-brand__name">TuConta Junior</span>
+      </a>
+      <a href="../../index.html" class="tcj-glosario-back">← Volver al inicio</a>
+    </div>
+  </header>
+
+  <!-- Bloque 100% encapsulado -->
+  <section id="tcj-glosario-root" class="tcj-glosario" aria-labelledby="tcj-glosario-heading">
+    <div class="tcj-glosario__container">
+      <header class="tcj-glosario__header">
+        <span class="tcj-glosario__eyebrow">Diccionario Contable y Tributario</span>
+        <h1 id="tcj-glosario-heading" class="tcj-glosario__title">Glosario Tributario</h1>
+        <p class="tcj-glosario__subtitle">
+          Términos clave de contabilidad e impuestos explicados en lenguaje sencillo y con ejemplos prácticos.
+        </p>
+      </header>
+
+      <div class="tcj-glosario__controls">
+        <div class="tcj-glosario__search-row">
+          <label for="tcj-glosario-search" class="tcj-glosario__sr-only">Buscar término tributario</label>
+          <input
+            type="search"
+            id="tcj-glosario-search"
+            class="tcj-glosario__search"
+            placeholder="Buscar sigla o concepto (ej. UIT, RMT, SIRE, IGV, Detracción...)"
+            autocomplete="off"
+          />
+          <span id="tcj-glosario-count" class="tcj-glosario__count" aria-live="polite"></span>
+        </div>
+
+        <div id="tcj-glosario-categories" class="tcj-glosario__categories" role="tablist" aria-label="Categorías"></div>
+        <div id="tcj-glosario-letters" class="tcj-glosario__letters" aria-label="Índice alfabético"></div>
+      </div>
+
+      <div id="tcj-glosario-grid" class="tcj-glosario__grid" role="region" aria-live="polite"></div>
+
+      <div id="tcj-glosario-empty" class="tcj-glosario__empty" hidden>
+        <p class="tcj-glosario__empty-title">No se encontraron términos que coincidan con tu búsqueda.</p>
+        <button type="button" id="tcj-glosario-reset" class="tcj-glosario__reset-btn">
+          Limpiar filtros
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script src="glosario.js" defer></script>
+</body>
+</html>

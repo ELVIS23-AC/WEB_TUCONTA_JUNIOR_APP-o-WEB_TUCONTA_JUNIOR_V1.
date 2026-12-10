@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cronograma SUNAT | TuConta Junior</title>
+  <link rel="stylesheet" href="cronograma-sunat.css" />
+</head>
+<body class="tcj-cronograma-page">
+  <header class="tcj-cronograma-header">
+    <div class="tcj-cronograma-header__inner">
+      <a href="../../index.html" class="tcj-cronograma-brand" aria-label="TuConta Junior - Inicio">
+        <span class="tcj-cronograma-brand__crest">
+          <img src="../../ASSETS/logo.png" alt="TuConta Junior" class="tcj-cronograma-brand__logo" />
+        </span>
+        <span class="tcj-cronograma-brand__divider" aria-hidden="true"></span>
+        <span class="tcj-cronograma-brand__meta">
+          <span class="tcj-cronograma-brand__kicker">Plataforma Tributaria</span>
+          <span class="tcj-cronograma-brand__name">TuConta <em>Junior</em></span>
+        </span>
+      </a>
+      <a href="../../index.html" class="tcj-cronograma-back">← Inicio</a>
+    </div>
+  </header>
+
+  <section id="tcj-cronograma-root" class="tcj-cronograma" aria-labelledby="tcj-cronograma-heading">
+    <div class="tcj-cronograma__wrap">
+      <header class="tcj-cronograma__intro">
+        <span class="tcj-cronograma__eyebrow">Obligaciones Mensuales</span>
+        <h1 id="tcj-cronograma-heading" class="tcj-cronograma__title">Cronograma de Vencimientos SUNAT</h1>
+        <p class="tcj-cronograma__subtitle">Selecciona el año, el último dígito de tu RUC y el periodo a declarar.</p>
+      </header>
+
+      <article class="tcj-cronograma__console">
+        <div class="tcj-cronograma__controls">
+          <div class="tcj-cronograma__top-row">
+            <div class="tcj-cronograma__group">
+              <span id="tcj-cron-year-label" class="tcj-cronograma__label">Año</span>
+              <div class="tcj-cronograma__year-toggle" role="radiogroup" aria-labelledby="tcj-cron-year-label">
+                <button type="button" class="tcj-cronograma__year-btn is-active" data-cron-year="2026" role="radio" aria-checked="true">
+                  2026
+                </button>
+                <button type="button" class="tcj-cronograma__year-btn" data-cron-year="2027" role="radio" aria-checked="false">
+                  2027
+                </button>
+              </div>
+            </div>
+
+            <div class="tcj-cronograma__group">
+              <label for="tcj-cron-period" class="tcj-cronograma__label">Periodo tributario</label>
+              <div class="tcj-cronograma__select-wrap">
+                <select id="tcj-cron-period" class="tcj-cronograma__select">
+                  <option value="enero">Enero</option>
+                  <option value="febrero">Febrero</option>
+                  <option value="marzo">Marzo</option>
+                  <option value="abril">Abril</option>
+                  <option value="mayo">Mayo</option>
+                  <option value="junio">Junio</option>
+                  <option value="julio">Julio</option>
+                  <option value="agosto">Agosto</option>
+                  <option value="setiembre">Setiembre</option>
+                  <option value="octubre">Octubre</option>
+                  <option value="noviembre">Noviembre</option>
+                  <option value="diciembre" selected>Diciembre</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="tcj-cronograma__group">
+            <span id="tcj-cron-ruc-label" class="tcj-cronograma__label">Último dígito del RUC</span>
+            <div class="tcj-cronograma__ruc-grid" role="radiogroup" aria-labelledby="tcj-cron-ruc-label">
+              <button type="button" class="tcj-cronograma__ruc-btn is-active" data-cron-ruc="0" role="radio" aria-checked="true">0</button>
+              <button type="button" class="tcj-cronograma__ruc-btn" data-cron-ruc="1" role="radio" aria-checked="false">1</button>
+              <button type="button" class="tcj-cronograma__ruc-btn" data-cron-ruc="2" role="radio" aria-checked="false">2</button>
+              <button type="button" class="tcj-cronograma__ruc-btn" data-cron-ruc="3" role="radio" aria-checked="false">3</button>
+              <button type="button" class="tcj-cronograma__ruc-btn" data-cron-ruc="4" role="radio" aria-checked="false">4</button>
+              <button type="button" class="tcj-cronograma__ruc-btn" data-cron-ruc="5" role="radio" aria-checked="false">5</button>
+              <button type="button" class="tcj-cronograma__ruc-btn" data-cron-ruc="6" role="radio" aria-checked="false">6</button>
+              <button type="button" class="tcj-cronograma__ruc-btn" data-cron-ruc="7" role="radio" aria-checked="false">7</button>
+              <button type="button" class="tcj-cronograma__ruc-btn" data-cron-ruc="8" role="radio" aria-checked="false">8</button>
+              <button type="button" class="tcj-cronograma__ruc-btn" data-cron-ruc="9" role="radio" aria-checked="false">9</button>
+              <button type="button" class="tcj-cronograma__ruc-btn tcj-cronograma__ruc-btn--bc" data-cron-ruc="bc" role="radio" aria-checked="false">
+                Buenos Contribuyentes
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="tcj-cron-panel" class="tcj-cronograma__result is-ready" aria-live="polite">
+          <div class="tcj-cronograma__result-head">
+            <span id="tcj-cron-badge" class="tcj-cronograma__badge">Fecha de vencimiento</span>
+            <button type="button" id="tcj-cron-copy" class="tcj-cronograma__copy">Copiar fecha</button>
+          </div>
+          <span id="tcj-cron-meta" class="tcj-cronograma__meta">Periodo Diciembre 2026 · RUC terminado en 0</span>
+          <strong id="tcj-cron-date" class="tcj-cronograma__date">18 de enero de 2027</strong>
+          <p id="tcj-cron-notice" class="tcj-cronograma__notice" hidden>
+            El cronograma oficial 2027 será publicado por SUNAT a fines de diciembre.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <script src="cronograma-sunat.js" defer></script>
+</body>
+</html>

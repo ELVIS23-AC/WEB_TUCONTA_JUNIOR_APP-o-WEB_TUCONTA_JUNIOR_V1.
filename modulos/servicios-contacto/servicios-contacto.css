@@ -1,0 +1,493 @@
+/* =========================================================
+   MÓDULO EJECUTIVO: SERVICIOS Y CONTACTO (.tcj-servicios)
+   100% Encapsulado · Tipografía conectada a estilos/tuconta-theme.css
+   ========================================================= */
+
+@import url("../../estilos/tuconta-theme.css");
+
+body.tcj-servicios-page {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #f5f6f8;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+  font-family: var(--tcj-font-sans);
+  font-weight: var(--tcj-weight-regular);
+  line-height: var(--tcj-leading-body);
+  color: var(--tcj-ink);
+}
+
+.tcj-servicios-header {
+  background: linear-gradient(135deg, #0b1320 0%, #132033 56%, #182a42 100%);
+  box-shadow: 0 8px 24px rgba(11, 19, 32, 0.18);
+}
+
+.tcj-servicios-header::after {
+  content: "";
+  display: block;
+  height: 3.5px;
+  background: var(--tcj-brand-gradient);
+}
+
+.tcj-servicios-header__inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0.72rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tcj-servicios-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-decoration: none;
+}
+
+.tcj-servicios-brand__crest {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.2), rgba(22, 156, 130, 0.12));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.tcj-servicios-brand__logo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  display: block;
+}
+
+.tcj-servicios-brand__divider {
+  width: 1px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.tcj-servicios-brand__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+
+.tcj-servicios-brand__kicker {
+  font-family: var(--tcj-font-sans);
+  font-size: var(--tcj-size-kicker);
+  font-weight: var(--tcj-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tcj-tracking-kicker);
+  line-height: var(--tcj-leading-none);
+  color: #fbbf24;
+}
+
+.tcj-servicios-brand__name {
+  font-family: var(--tcj-font-display);
+  font-size: var(--tcj-size-brand);
+  font-weight: var(--tcj-weight-medium);
+  letter-spacing: var(--tcj-tracking-subtitle);
+  line-height: var(--tcj-leading-none);
+  color: #ffffff;
+}
+
+.tcj-servicios-brand__name em {
+  font-style: italic;
+  font-weight: var(--tcj-weight-regular);
+  color: #34d399;
+}
+
+.tcj-servicios-back {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-family: var(--tcj-font-sans);
+  font-size: var(--tcj-size-btn);
+  font-weight: var(--tcj-weight-medium);
+  line-height: var(--tcj-leading-snug);
+  padding: 0.45rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Raíz encapsulada */
+.tcj-servicios {
+  font-family: var(--tcj-font-sans);
+  font-weight: var(--tcj-weight-regular);
+  line-height: var(--tcj-leading-body);
+  padding: 2.35rem 1.25rem 4rem;
+  color: var(--tcj-ink);
+}
+
+.tcj-servicios *,
+.tcj-servicios *::before,
+.tcj-servicios *::after {
+  box-sizing: border-box;
+}
+
+.tcj-servicios [hidden] {
+  display: none !important;
+}
+
+.tcj-servicios__wrap {
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+.tcj-servicios__intro {
+  margin-bottom: 1.55rem;
+}
+
+.tcj-servicios__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--tcj-font-sans);
+  font-size: var(--tcj-size-kicker);
+  font-weight: var(--tcj-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tcj-tracking-kicker);
+  line-height: var(--tcj-leading-snug);
+  color: var(--tcj-body-ink);
+  margin-bottom: 0.35rem;
+}
+
+.tcj-servicios__eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--tcj-brand-gradient);
+}
+
+.tcj-servicios__title {
+  margin: 0;
+  font-family: var(--tcj-font-display);
+  font-size: var(--tcj-size-page-title);
+  font-weight: var(--tcj-weight-medium);
+  line-height: var(--tcj-leading-tight);
+  letter-spacing: var(--tcj-tracking-title);
+  color: var(--tcj-ink);
+}
+
+.tcj-servicios__subtitle {
+  margin: 0.42rem 0 0;
+  font-family: var(--tcj-font-sans);
+  font-size: var(--tcj-size-body);
+  font-weight: var(--tcj-weight-regular);
+  line-height: var(--tcj-leading-snug);
+  color: var(--tcj-muted);
+}
+
+/* =========================================================
+   BLOQUE 1: CUADRÍCULA DE 3 TARJETAS MINIMALISTAS
+   ========================================================= */
+.tcj-servicios__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.1rem;
+  margin-bottom: 2.2rem;
+}
+
+.tcj-servicios__card {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--tcj-border);
+  border-radius: 18px;
+  padding: 1.5rem 1.4rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--tcj-shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.tcj-servicios__card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3.5px;
+  background: var(--tcj-brand-gradient);
+}
+
+.tcj-servicios__card:hover {
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+  box-shadow: var(--tcj-shadow-active);
+}
+
+.tcj-servicios__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.05rem;
+  flex-shrink: 0;
+}
+
+.tcj-servicios__icon--teal {
+  background: var(--tcj-teal-soft);
+  color: #0f766e;
+}
+
+.tcj-servicios__icon--blue {
+  background: #eaf1fa;
+  color: var(--tcj-blue);
+}
+
+.tcj-servicios__icon--gold {
+  background: var(--tcj-gold-soft);
+  color: #b45309;
+}
+
+.tcj-servicios__card-title {
+  margin: 0 0 0.55rem;
+  font-family: var(--tcj-font-display);
+  font-size: var(--tcj-size-sigla);
+  font-weight: var(--tcj-weight-medium);
+  line-height: var(--tcj-leading-title);
+  letter-spacing: var(--tcj-tracking-subtitle);
+  color: var(--tcj-ink);
+}
+
+.tcj-servicios__card-desc {
+  margin: 0 0 1.25rem;
+  font-family: var(--tcj-font-sans);
+  font-size: var(--tcj-size-body-sm);
+  font-weight: var(--tcj-weight-regular);
+  line-height: var(--tcj-leading-body);
+  color: var(--tcj-body-ink);
+  flex-grow: 1;
+}
+
+.tcj-servicios__card-foot {
+  padding-top: 0.9rem;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+}
+
+.tcj-servicios__consult-btn {
+  border: 1px solid var(--tcj-border);
+  background: #f8fafc;
+  color: var(--tcj-slate);
+  font-family: var(--tcj-font-sans);
+  font-size: var(--tcj-size-caption);
+  font-weight: var(--tcj-weight-medium);
+  line-height: var(--tcj-leading-snug);
+  letter-spacing: var(--tcj-tracking-normal);
+  padding: 0.38rem 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.tcj-servicios__consult-btn:hover {
+  background: var(--tcj-teal);
+  border-color: var(--tcj-teal);
+  color: #ffffff;
+}
+
+/* =========================================================
+   BLOQUE 2: TARJETA EJECUTIVA DE CONTACTO DIRECTO
+   ========================================================= */
+.tcj-servicios__contact {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  padding: 2.35rem 2rem 2.2rem;
+  text-align: center;
+  box-shadow: var(--tcj-shadow-console);
+}
+
+.tcj-servicios__contact::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--tcj-brand-gradient);
+}
+
+@keyframes tcjContactBorderFlash {
+  0% {
+    border-color: rgba(52, 211, 153, 0.15);
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0), var(--tcj-shadow-console);
+  }
+  28% {
+    border-color: #34d399;
+    box-shadow: 0 0 0 5px rgba(52, 211, 153, 0.36), 0 0 28px rgba(22, 156, 130, 0.42), var(--tcj-shadow-console);
+  }
+  58% {
+    border-color: #fbbf24;
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.3), 0 0 20px rgba(251, 191, 36, 0.24), var(--tcj-shadow-console);
+  }
+  100% {
+    border-color: rgba(52, 211, 153, 0.32);
+    box-shadow: var(--tcj-shadow-console);
+  }
+}
+
+.tcj-servicios__contact.is-flashing {
+  border-color: rgba(52, 211, 153, 0.32);
+  animation: tcjContactBorderFlash 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tcj-servicios__contact-kicker {
+  display: inline-block;
+  font-family: var(--tcj-font-sans);
+  font-size: var(--tcj-size-kicker);
+  font-weight: var(--tcj-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tcj-tracking-kicker);
+  line-height: var(--tcj-leading-none);
+  color: #34d399;
+  margin-bottom: 0.5rem;
+}
+
+.tcj-servicios__contact-title {
+  margin: 0;
+  font-family: var(--tcj-font-display);
+  font-size: var(--tcj-size-card-title);
+  font-weight: var(--tcj-weight-medium);
+  line-height: var(--tcj-leading-title);
+  letter-spacing: var(--tcj-tracking-subtitle);
+  color: #ffffff;
+}
+
+.tcj-servicios__contact-sub {
+  margin: 0.45rem auto 1.35rem;
+  max-width: 520px;
+  font-family: var(--tcj-font-sans);
+  font-size: var(--tcj-size-body);
+  font-weight: var(--tcj-weight-regular);
+  line-height: var(--tcj-leading-snug);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+@keyframes tcjTopicPop {
+  0% { opacity: 0; transform: translateY(4px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.tcj-servicios__topic-wrap {
+  margin: 0 auto 1.25rem;
+}
+
+.tcj-servicios__topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.98rem;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.38);
+  font-family: var(--tcj-font-sans);
+  font-size: var(--tcj-size-caption);
+  font-weight: var(--tcj-weight-regular);
+  line-height: var(--tcj-leading-snug);
+  color: #a7f3d0;
+  animation: tcjTopicPop 0.25s ease;
+}
+
+.tcj-servicios__topic strong {
+  font-weight: var(--tcj-weight-medium);
+  color: #ffffff;
+}
+
+.tcj-servicios__topic-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
+  flex-shrink: 0;
+}
+
+.tcj-servicios__social-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-bottom: 1.35rem;
+}
+
+.tcj-servicios__social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-width: 220px;
+  padding: 0.78rem 1.45rem;
+  border-radius: 12px;
+  text-decoration: none;
+  font-family: var(--tcj-font-sans);
+  font-size: var(--tcj-size-btn);
+  font-weight: var(--tcj-weight-medium);
+  line-height: var(--tcj-leading-snug);
+  letter-spacing: var(--tcj-tracking-normal);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.tcj-servicios__social-btn:hover {
+  transform: translateY(-2px);
+}
+
+.tcj-servicios__social-btn--fb {
+  background: #1877f2;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 20px rgba(24, 119, 242, 0.28);
+}
+
+.tcj-servicios__social-btn--fb:hover {
+  background: #166fe5;
+  box-shadow: 0 12px 24px rgba(24, 119, 242, 0.38);
+}
+
+.tcj-servicios__social-btn--tt {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+.tcj-servicios__social-btn--tt:hover {
+  background: #f8fafc;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+.tcj-servicios__contact-note {
+  margin: 0;
+  font-family: var(--tcj-font-sans);
+  font-size: var(--tcj-size-caption);
+  font-weight: var(--tcj-weight-regular);
+  line-height: var(--tcj-leading-snug);
+  color: rgba(255, 255, 255, 0.56);
+}
+
+@media (max-width: 860px) {
+  .tcj-servicios__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tcj-servicios__contact {
+    padding: 1.85rem 1.35rem 1.75rem;
+  }
+
+  .tcj-servicios__social-btn {
+    width: 100%;
+  }
+}

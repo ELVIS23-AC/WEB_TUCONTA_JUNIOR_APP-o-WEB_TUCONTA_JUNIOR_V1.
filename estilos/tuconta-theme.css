@@ -1,0 +1,139 @@
+/* ==========================================================================
+   SISTEMA MAESTRO DE DISEÑO Y TIPOGRAFÍA EDITORIAL — TUCONTA JUNIOR
+   Ruta: estilos/tuconta-theme.css
+   Único punto de control para tipografías, tamaños, grosores, alturas de línea,
+   espaciados de letras y paleta corporativa en todos los módulos de la web.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap");
+
+:root,
+.tcj-corp,
+.tcj-nav-brand,
+.tcj-rus,
+.tcj-r1,
+.tcj-r4,
+.tcj-igv,
+.tcj-guia,
+.tcj-cronograma,
+.tcj-servicios,
+.tcj-faq,
+.tcj-glosario {
+  /* ------------------------------------------------------------------------
+     1. FAMILIAS TIPOGRÁFICAS (Identidad Editorial & Corporativa)
+     Modifica estas variables para cambiar la tipografía de toda la plataforma.
+     ------------------------------------------------------------------------ */
+  --tcj-font-display: "Newsreader", "Georgia Pro", "Sitka Display", "Palatino Linotype", Georgia, serif;
+  --tcj-font-sans: "Plus Jakarta Sans", "Segoe UI Variable Text", "Neue Haas Grotesk Text Pro", "Calibri", system-ui, -apple-system, sans-serif;
+  --tcj-font-numeric: "Plus Jakarta Sans", "Segoe UI Variable Display", "Neue Haas Grotesk Text Pro", system-ui, -apple-system, sans-serif;
+
+  /* ------------------------------------------------------------------------
+     2. GROSORES TIPOGRÁFICOS (Jerarquía refinada, cero letras pesadas)
+     ------------------------------------------------------------------------ */
+  --tcj-weight-regular: 400;    /* Descripciones, párrafos y textos inferiores (ej. "1 accionista") */
+  --tcj-weight-medium: 500;     /* Títulos editoriales, cejillas superiores, botones y etiquetas */
+  --tcj-weight-emphasis: 500;   /* Énfasis sutil dentro de oraciones (ej. "Solo un accionista.") */
+  --tcj-weight-semibold: 600;   /* Peso máximo controlado en pestañas activas, siglas y montos */
+
+  /* ------------------------------------------------------------------------
+     3. ESCALA DE TAMAÑOS JERÁRQUICOS
+     ------------------------------------------------------------------------ */
+  --tcj-size-micro: 0.66rem;                             /* Distintivos legales compactos */
+  --tcj-size-kicker: 0.7rem;                             /* Cejillas superiores y badges */
+  --tcj-size-caption: 0.78rem;                           /* Textos inferiores cortos e indicaciones */
+  --tcj-size-btn: 0.84rem;                               /* Botones, pestañas y filtros */
+  --tcj-size-body-sm: 0.89rem;                           /* Características societarias y celdas */
+  --tcj-size-body: 0.94rem;                              /* Párrafos, descripciones y respuestas */
+  --tcj-size-subtitle: 1.05rem;                          /* Subtítulos de tarjetas, preguntas y tramos */
+  --tcj-size-sigla: 1.15rem;                             /* Siglas en selectores (E.I.R.L., RMT...) */
+  --tcj-size-brand: 1.26rem;                             /* Nombre de marca TuConta Junior */
+  --tcj-size-card-title: clamp(1.2rem, 2.1vw, 1.44rem);  /* Títulos de fichas y consolas */
+  --tcj-size-page-title: clamp(1.82rem, 3vw, 2.34rem);   /* Títulos principales de sección */
+  --tcj-size-currency: 1.24rem;                          /* Prefijo monetario S/ */
+  --tcj-size-input-compact: 1.35rem;                     /* Cifras en casillas dobles (IGV) */
+  --tcj-size-input: 1.58rem;                             /* Cifra principal en calculadora */
+  --tcj-size-amount: clamp(2.15rem, 3.8vw, 2.78rem);     /* Resultado monetario principal */
+
+  /* ------------------------------------------------------------------------
+     4. ALTURAS DE LÍNEA (Interlineado)
+     ------------------------------------------------------------------------ */
+  --tcj-leading-none: 1.08;
+  --tcj-leading-tight: 1.18;
+  --tcj-leading-title: 1.28;
+  --tcj-leading-snug: 1.4;
+  --tcj-leading-body: 1.66;
+
+  /* ------------------------------------------------------------------------
+     5. ESPACIADO ENTRE LETRAS (Tracking)
+     ------------------------------------------------------------------------ */
+  --tcj-tracking-title: -0.018em;
+  --tcj-tracking-subtitle: -0.008em;
+  --tcj-tracking-normal: 0em;
+  --tcj-tracking-wide: 0.06em;
+  --tcj-tracking-kicker: 0.13em;
+
+  /* ------------------------------------------------------------------------
+     6. IDENTIDAD CROMÁTICA Y SOMBRAS CORPORATIVAS
+     ------------------------------------------------------------------------ */
+  --tcj-header-bg: linear-gradient(135deg, #071626 0%, #0d233d 55%, #123154 100%);
+  --tcj-console-dark: linear-gradient(145deg, #111827 0%, #1e293b 100%);
+  --tcj-brand-gradient: linear-gradient(90deg, #0f4c97 0%, #169c82 42%, #e5a91a 76%, #d61f2c 100%);
+  --tcj-brand-gradient-vertical: linear-gradient(180deg, #169c82 0%, #e5a91a 52%, #d61f2c 100%);
+
+  --tcj-ink: #0f172a;
+  --tcj-slate: #334155;
+  --tcj-body-ink: #475569;
+  --tcj-muted: #64748b;
+  --tcj-canvas: #f4f6f9;
+  --tcj-surface: #ffffff;
+  --tcj-border: #e2e8f0;
+
+  --tcj-blue: #0f4c97;
+  --tcj-teal: #158f76;
+  --tcj-teal-soft: #e6f7f3;
+  --tcj-gold: #d99b16;
+  --tcj-gold-soft: #fef7e3;
+  --tcj-crimson: #d61f2c;
+  --tcj-crimson-soft: #fdecee;
+
+  --tcj-shadow-card: 0 10px 28px rgba(15, 23, 42, 0.055);
+  --tcj-shadow-active: 0 14px 32px rgba(15, 23, 42, 0.09);
+  --tcj-shadow-console: 0 20px 46px rgba(15, 23, 42, 0.085);
+}
+
+/* Suavizado óptico editorial para todos los contenedores TuConta Junior */
+body[class*="tcj-"],
+.tcj-corp,
+.tcj-nav-brand,
+.tcj-rus,
+.tcj-r1,
+.tcj-r4,
+.tcj-igv,
+.tcj-guia,
+.tcj-cronograma,
+.tcj-servicios,
+.tcj-faq,
+.tcj-glosario {
+  font-family: var(--tcj-font-sans);
+  font-weight: var(--tcj-weight-regular);
+  line-height: var(--tcj-leading-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Utilidad reutilizable: barra inferior degradada en tarjetas e ítems activos */
+.tcj-gradient-indicator {
+  position: relative;
+  overflow: hidden;
+}
+
+.tcj-gradient-indicator::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3.5px;
+  background: var(--tcj-brand-gradient);
+}

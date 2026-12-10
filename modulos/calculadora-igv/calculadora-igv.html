@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora Inversa de IGV (18%) | TuConta Junior</title>
+  <link rel="stylesheet" href="calculadora-igv.css" />
+</head>
+<body class="tcj-igv-page">
+  <header class="tcj-igv-header">
+    <div class="tcj-igv-header__inner">
+      <a href="../../index.html" class="tcj-igv-brand" aria-label="TuConta Junior - Inicio">
+        <span class="tcj-igv-brand__crest">
+          <img src="../../ASSETS/logo.png" alt="TuConta Junior" class="tcj-igv-brand__logo" />
+        </span>
+        <span class="tcj-igv-brand__divider" aria-hidden="true"></span>
+        <span class="tcj-igv-brand__meta">
+          <span class="tcj-igv-brand__kicker">Plataforma Tributaria</span>
+          <span class="tcj-igv-brand__name">TuConta <em>Junior</em></span>
+        </span>
+      </a>
+      <a href="../../index.html" class="tcj-igv-back">← Inicio</a>
+    </div>
+  </header>
+
+  <section id="tcj-igv-root" class="tcj-igv" aria-labelledby="tcj-igv-heading">
+    <div class="tcj-igv__wrap">
+      <div class="tcj-igv__intro">
+        <div>
+          <span class="tcj-igv__tag">Cálculo Bidireccional · IGV 18%</span>
+          <h1 id="tcj-igv-heading" class="tcj-igv__title">Calculadora Inversa de IGV</h1>
+        </div>
+        <button type="button" id="tcj-igv-clear" class="tcj-igv__reset">Limpiar</button>
+      </div>
+
+      <div class="tcj-igv__console">
+        <div class="tcj-igv__inputs-side">
+          <div class="tcj-igv__field-block">
+            <label for="tcj-igv-base" class="tcj-igv__label">Base Imponible <span>(Sin IGV)</span></label>
+            <div class="tcj-igv__field">
+              <span class="tcj-igv__currency">S/</span>
+              <input type="text" id="tcj-igv-base" class="tcj-igv__input" inputmode="decimal" placeholder="0.00" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="tcj-igv__swap" aria-hidden="true">⇄</div>
+
+          <div class="tcj-igv__field-block">
+            <label for="tcj-igv-total" class="tcj-igv__label">Total <span>(Con IGV 18%)</span></label>
+            <div class="tcj-igv__field">
+              <span class="tcj-igv__currency">S/</span>
+              <input type="text" id="tcj-igv-total" class="tcj-igv__input" inputmode="decimal" placeholder="0.00" autocomplete="off" />
+            </div>
+          </div>
+        </div>
+
+        <div class="tcj-igv__output-side" aria-live="polite">
+          <div class="tcj-igv__output-head">
+            <span class="tcj-igv__badge">IGV Calculado (18%)</span>
+            <button type="button" id="tcj-igv-copy" class="tcj-igv__copy">Copiar IGV</button>
+          </div>
+          <strong id="tcj-igv-tax" class="tcj-igv__amount">S/ 0.00</strong>
+          <span id="tcj-igv-mode" class="tcj-igv__mode">Escribe en cualquiera de los dos campos</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="calculadora-igv.js" defer></script>
+</body>
+</html>

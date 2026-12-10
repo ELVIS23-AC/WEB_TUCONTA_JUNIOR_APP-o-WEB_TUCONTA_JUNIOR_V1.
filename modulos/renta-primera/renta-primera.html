@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Renta de 1era Categoría (5%) | TuConta Junior</title>
+  <link rel="stylesheet" href="renta-primera.css" />
+</head>
+<body class="tcj-r1-page">
+  <header class="tcj-r1-header">
+    <div class="tcj-r1-header__inner">
+      <a href="../../index.html" class="tcj-r1-brand" aria-label="TuConta Junior - Inicio">
+        <span class="tcj-r1-brand__crest">
+          <img src="../../ASSETS/logo.png" alt="TuConta Junior" class="tcj-r1-brand__logo" />
+        </span>
+        <span class="tcj-r1-brand__divider" aria-hidden="true"></span>
+        <span class="tcj-r1-brand__meta">
+          <span class="tcj-r1-brand__kicker">Plataforma Tributaria</span>
+          <span class="tcj-r1-brand__name">TuConta <em>Junior</em></span>
+        </span>
+      </a>
+      <a href="../../index.html" class="tcj-r1-back">← Inicio</a>
+    </div>
+  </header>
+
+  <section id="tcj-r1-root" class="tcj-r1" aria-labelledby="tcj-r1-heading">
+    <div class="tcj-r1__wrap">
+      <div class="tcj-r1__intro">
+        <span class="tcj-r1__tag">Cálculo Directo · Alquileres (5%)</span>
+        <h1 id="tcj-r1-heading" class="tcj-r1__title">Renta de 1era Categoría</h1>
+      </div>
+
+      <div class="tcj-r1__console">
+        <div class="tcj-r1__input-side">
+          <label for="tcj-r1-rent" class="tcj-r1__label">Monto mensual del alquiler</label>
+          <div class="tcj-r1__field">
+            <span class="tcj-r1__currency">S/</span>
+            <input
+              type="text"
+              id="tcj-r1-rent"
+              class="tcj-r1__input"
+              inputmode="decimal"
+              placeholder="Ej. 1500"
+              autocomplete="off"
+            />
+            <button type="button" id="tcj-r1-clear" class="tcj-r1__clear" title="Limpiar">✕</button>
+          </div>
+          <p class="tcj-r1__hint">Tasa efectiva del <strong>5%</strong> sobre el alquiler pactado (Formulario Virtual 1683).</p>
+        </div>
+
+        <div id="tcj-r1-output" class="tcj-r1__output-side" aria-live="polite">
+          <div class="tcj-r1__output-head">
+            <span class="tcj-r1__badge">Impuesto a Pagar (5%)</span>
+            <button type="button" id="tcj-r1-copy" class="tcj-r1__copy">Copiar</button>
+          </div>
+          <strong id="tcj-r1-tax" class="tcj-r1__amount">S/ 0.00</strong>
+          <span id="tcj-r1-net" class="tcj-r1__net">Neto propietario (95%): S/ 0.00</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="renta-primera.js" defer></script>
+</body>
+</html>

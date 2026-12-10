@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Renta de Cuarta Categoría (Recibos por Honorarios) | TuConta Junior</title>
+  <link rel="stylesheet" href="renta-cuarta.css" />
+</head>
+<body class="tcj-r4-page">
+  <header class="tcj-r4-header">
+    <div class="tcj-r4-header__inner">
+      <a href="../../index.html" class="tcj-r4-brand" aria-label="TuConta Junior - Inicio">
+        <span class="tcj-r4-brand__crest">
+          <img src="../../ASSETS/logo.png" alt="TuConta Junior" class="tcj-r4-brand__logo" />
+        </span>
+        <span class="tcj-r4-brand__divider" aria-hidden="true"></span>
+        <span class="tcj-r4-brand__meta">
+          <span class="tcj-r4-brand__kicker">Plataforma Tributaria</span>
+          <span class="tcj-r4-brand__name">TuConta <em>Junior</em></span>
+        </span>
+      </a>
+      <a href="../../index.html" class="tcj-r4-back">← Inicio</a>
+    </div>
+  </header>
+
+  <section id="tcj-r4-root" class="tcj-r4" aria-labelledby="tcj-r4-heading">
+    <div class="tcj-r4__wrap">
+      <div class="tcj-r4__intro">
+        <span class="tcj-r4__tag">Cálculo Directo · Retención 8%</span>
+        <h1 id="tcj-r4-heading" class="tcj-r4__title">Renta de Cuarta Categoría (Recibos por Honorarios)</h1>
+      </div>
+
+      <div class="tcj-r4__console">
+        <div class="tcj-r4__input-side">
+          <div class="tcj-r4__group">
+            <label for="tcj-r4-amount" class="tcj-r4__label">Monto del Recibo por Honorarios (S/)</label>
+            <div class="tcj-r4__field">
+              <span class="tcj-r4__currency">S/</span>
+              <input
+                type="text"
+                id="tcj-r4-amount"
+                class="tcj-r4__input"
+                inputmode="decimal"
+                placeholder="0.00"
+                autocomplete="off"
+              />
+              <button type="button" id="tcj-r4-clear" class="tcj-r4__clear" title="Limpiar">✕</button>
+            </div>
+          </div>
+
+          <div class="tcj-r4__group">
+            <span id="tcj-r4-susp-label" class="tcj-r4__label">¿Cuentas con Suspensión de Retenciones vigente?</span>
+            <div class="tcj-r4__toggle" role="radiogroup" aria-labelledby="tcj-r4-susp-label">
+              <button type="button" class="tcj-r4__toggle-btn" data-r4-susp="si" role="radio" aria-checked="false">
+                Sí
+              </button>
+              <button type="button" class="tcj-r4__toggle-btn is-active" data-r4-susp="no" role="radio" aria-checked="true">
+                No
+              </button>
+            </div>
+            <p class="tcj-r4__help">Si cuentas con tu constancia de suspensión, no habrá retención del 8%.</p>
+          </div>
+        </div>
+
+        <div id="tcj-r4-panel" class="tcj-r4__output-side is-clean" aria-live="polite">
+          <div class="tcj-r4__output-head">
+            <span id="tcj-r4-status" class="tcj-r4__badge">Sin retención</span>
+            <button type="button" id="tcj-r4-copy" class="tcj-r4__copy">Copiar neto</button>
+          </div>
+
+          <div class="tcj-r4__breakdown">
+            <div class="tcj-r4__row">
+              <span class="tcj-r4__row-label">Monto Bruto</span>
+              <span id="tcj-r4-gross" class="tcj-r4__row-val">S/ 0.00</span>
+            </div>
+            <div class="tcj-r4__row">
+              <span class="tcj-r4__row-label">Retención (8%)</span>
+              <span id="tcj-r4-ret" class="tcj-r4__row-val">S/ 0.00</span>
+            </div>
+          </div>
+
+          <div class="tcj-r4__net-block">
+            <span class="tcj-r4__net-label">Monto Neto a recibir</span>
+            <strong id="tcj-r4-net" class="tcj-r4__amount">S/ 0.00</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="renta-cuarta.js" defer></script>
+</body>
+</html>

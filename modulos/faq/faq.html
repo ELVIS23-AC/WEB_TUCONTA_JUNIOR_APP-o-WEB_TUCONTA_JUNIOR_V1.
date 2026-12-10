@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preguntas Frecuentes (FAQ) | TuConta Junior</title>
+  <link rel="stylesheet" href="faq.css" />
+</head>
+<body class="tcj-faq-page">
+  <!-- Barra superior independiente para modo página dedicada -->
+  <header class="tcj-faq-topbar">
+    <div class="tcj-faq-topbar__inner">
+      <a href="../../index.html" class="tcj-faq-brand" aria-label="TuConta Junior - Volver al inicio">
+        <img src="../../ASSETS/logo.png" alt="TuConta Junior" class="tcj-faq-brand__logo" />
+        <span class="tcj-faq-brand__name">TuConta Junior</span>
+      </a>
+      <a href="../../index.html" class="tcj-faq-back">← Volver al inicio</a>
+    </div>
+  </header>
+
+  <!-- Bloque 100% encapsulado (puede incrustarse solo este <section> en otra vista) -->
+  <section id="tcj-faq-root" class="tcj-faq" aria-labelledby="tcj-faq-heading">
+    <div class="tcj-faq__container">
+      <header class="tcj-faq__header">
+        <span class="tcj-faq__eyebrow">Centro de Ayuda Tributaria</span>
+        <h1 id="tcj-faq-heading" class="tcj-faq__title">Preguntas Frecuentes (FAQ)</h1>
+        <p class="tcj-faq__subtitle">
+          Respuestas claras y prácticas sobre obligaciones tributarias, comprobantes y regímenes en el Perú.
+        </p>
+      </header>
+
+      <div class="tcj-faq__controls">
+        <div class="tcj-faq__search-wrap">
+          <label for="tcj-faq-search" class="tcj-faq__sr-only">Buscar pregunta frecuente</label>
+          <input
+            type="search"
+            id="tcj-faq-search"
+            class="tcj-faq__search"
+            placeholder="Buscar duda (ej. Nuevo RUS, IGV, alquileres, SUNAT...)"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="tcj-faq__toolbar">
+          <div id="tcj-faq-categories" class="tcj-faq__categories" role="tablist" aria-label="Filtrar por categoría"></div>
+          <button type="button" id="tcj-faq-toggle-all" class="tcj-faq__toggle-all">
+            Expandir todas
+          </button>
+        </div>
+      </div>
+
+      <div id="tcj-faq-list" class="tcj-faq__list" role="region" aria-live="polite"></div>
+
+      <div id="tcj-faq-empty" class="tcj-faq__empty" hidden>
+        <p class="tcj-faq__empty-title">No se encontraron preguntas con ese criterio.</p>
+        <button type="button" id="tcj-faq-reset" class="tcj-faq__reset-btn">Mostrar todas las preguntas</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="faq.js" defer></script>
+</body>
+</html>

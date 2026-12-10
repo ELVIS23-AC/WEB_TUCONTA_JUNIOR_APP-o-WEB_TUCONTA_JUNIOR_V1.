@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuevo RUS | TuConta Junior</title>
+  <link rel="stylesheet" href="nuevo-rus.css" />
+</head>
+<body class="tcj-rus-page">
+  <header class="tcj-rus-header">
+    <div class="tcj-rus-header__inner">
+      <a href="../../index.html" class="tcj-rus-brand" aria-label="TuConta Junior - Inicio">
+        <span class="tcj-rus-brand__crest">
+          <img src="../../ASSETS/logo.png" alt="TuConta Junior" class="tcj-rus-brand__logo" />
+        </span>
+        <span class="tcj-rus-brand__divider" aria-hidden="true"></span>
+        <span class="tcj-rus-brand__meta">
+          <span class="tcj-rus-brand__kicker">Plataforma Tributaria</span>
+          <span class="tcj-rus-brand__name">TuConta <em>Junior</em></span>
+        </span>
+      </a>
+      <a href="../../index.html" class="tcj-rus-back">← Inicio</a>
+    </div>
+  </header>
+
+  <section id="tcj-rus-root" class="tcj-rus" aria-labelledby="tcj-rus-heading">
+    <div class="tcj-rus__wrap">
+      <div class="tcj-rus__intro">
+        <span class="tcj-rus__tag">Cálculo Directo · SUNAT</span>
+        <h1 id="tcj-rus-heading" class="tcj-rus__title">Cuota Mensual — Nuevo RUS</h1>
+      </div>
+
+      <div class="tcj-rus__console">
+        <div class="tcj-rus__input-side">
+          <label for="tcj-rus-ingresos" class="tcj-rus__label">Ingresos mensuales del negocio</label>
+          <div class="tcj-rus__field">
+            <span class="tcj-rus__currency">S/</span>
+            <input
+              type="text"
+              id="tcj-rus-ingresos"
+              class="tcj-rus__input"
+              inputmode="decimal"
+              placeholder="Ej. 3500 o 6500"
+              autocomplete="off"
+            />
+            <button type="button" id="tcj-rus-clear" class="tcj-rus__clear" title="Limpiar">✕</button>
+          </div>
+          <p class="tcj-rus__scale">
+            <span><strong>De S/ 0 a S/ 5,000:</strong> S/ 20</span>
+            <span>·</span>
+            <span><strong>Más de S/ 5,000 hasta S/ 8,000:</strong> S/ 50</span>
+          </p>
+        </div>
+
+        <div id="tcj-rus-output" class="tcj-rus__output-side" aria-live="polite">
+          <span id="tcj-rus-cat" class="tcj-rus__cat">Esperando monto</span>
+          <strong id="tcj-rus-amount" class="tcj-rus__amount">S/ —</strong>
+          <span id="tcj-rus-detail" class="tcj-rus__detail">Escribe tus ingresos para calcular tu cuota al instante</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="nuevo-rus.js" defer></script>
+</body>
+</html>

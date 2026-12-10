@@ -1,0 +1,3697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TuConta Junior | Plataforma Tributaria Corporativa</title>
+  <link rel="stylesheet" href="estilos/tuconta-theme.css" />
+  <style>
+    /* =========================================================
+       SISTEMA TIPOGRÁFICO Y CROMÁTICO CENTRALIZADO (tuconta-theme.css)
+       ========================================================= */
+    body.tcj-corp {
+      /* 1. Familias tipográficas editoriales */
+      --tcj-font-display: "Newsreader", "Georgia Pro", "Sitka Display", "Palatino Linotype", Georgia, serif;
+      --tcj-font-sans: "Plus Jakarta Sans", "Segoe UI Variable Text", "Neue Haas Grotesk Text Pro", "Calibri", system-ui, -apple-system, sans-serif;
+      --tcj-font-numeric: "Plus Jakarta Sans", "Segoe UI Variable Display", "Neue Haas Grotesk Text Pro", system-ui, -apple-system, sans-serif;
+
+      /* 2. Grosores refinados (cero letras pesadas 700/800/900) */
+      --tcj-weight-regular: 400;
+      --tcj-weight-medium: 500;
+      --tcj-weight-emphasis: 500;
+      --tcj-weight-semibold: 600;
+
+      /* 3. Escala jerárquica de tamaños */
+      --tcj-size-micro: 0.66rem;
+      --tcj-size-kicker: 0.7rem;
+      --tcj-size-caption: 0.78rem;
+      --tcj-size-btn: 0.84rem;
+      --tcj-size-body-sm: 0.89rem;
+      --tcj-size-body: 0.94rem;
+      --tcj-size-subtitle: 1.05rem;
+      --tcj-size-sigla: 1.15rem;
+      --tcj-size-brand: 1.26rem;
+      --tcj-size-card-title: clamp(1.2rem, 2.1vw, 1.44rem);
+      --tcj-size-page-title: clamp(1.82rem, 3vw, 2.34rem);
+      --tcj-size-currency: 1.24rem;
+      --tcj-size-input-compact: 1.35rem;
+      --tcj-size-input: 1.58rem;
+      --tcj-size-amount: clamp(2.15rem, 3.8vw, 2.78rem);
+
+      /* 4. Alturas de línea */
+      --tcj-leading-none: 1.08;
+      --tcj-leading-tight: 1.18;
+      --tcj-leading-title: 1.28;
+      --tcj-leading-snug: 1.4;
+      --tcj-leading-body: 1.66;
+
+      /* 5. Espaciado entre letras (Tracking) */
+      --tcj-tracking-title: -0.018em;
+      --tcj-tracking-subtitle: -0.008em;
+      --tcj-tracking-normal: 0em;
+      --tcj-tracking-wide: 0.06em;
+      --tcj-tracking-kicker: 0.13em;
+
+      /* 6. Paleta corporativa */
+      --tcj-brand-grad: linear-gradient(90deg, #0f4c97 0%, #169c82 40%, #e5a91a 74%, #d61f2c 100%);
+      --tcj-ink: #0f172a;
+      --tcj-graphite: #1e293b;
+      --tcj-body-ink: #475569;
+      --tcj-muted: #64748b;
+      --tcj-border: #e2e8f0;
+      --tcj-teal: #158f76;
+      --tcj-gold: #d97706;
+      --tcj-crimson: #c81e2b;
+
+      margin: 0;
+      min-height: 100vh;
+      background-color: #f5f6f8;
+      background-image:
+        radial-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+        linear-gradient(180deg, #eef0f4 0%, #f7f8fa 320px);
+      background-size: 24px 24px, 100% 100%;
+      font-family: var(--tcj-font-sans);
+      font-weight: var(--tcj-weight-regular);
+      line-height: var(--tcj-leading-body);
+      color: var(--tcj-ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* =========================================================
+       HEADER CORPORATIVO GRAFITO-MARINO CON FRANJA DEGRADADA
+       ========================================================= */
+    .tcj-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: linear-gradient(135deg, #0b1320 0%, #132033 56%, #182a42 100%);
+      box-shadow: 0 12px 32px rgba(11, 19, 32, 0.2);
+    }
+
+    .tcj-header::after {
+      content: "";
+      display: block;
+      height: 3.5px;
+      background: var(--tcj-brand-grad);
+    }
+
+    .tcj-header__inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.72rem 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.95rem;
+      flex-wrap: wrap;
+    }
+
+    .tcj-nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .tcj-nav-brand__crest {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.22), rgba(22, 156, 130, 0.14) 65%, transparent 100%);
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.36),
+        0 0 0 1.5px rgba(255, 255, 255, 0.2),
+        0 0 22px rgba(45, 212, 191, 0.14);
+      flex-shrink: 0;
+    }
+
+    .tcj-nav-brand__logo {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .tcj-nav-brand__divider {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+    }
+
+    .tcj-nav-brand__meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.16rem;
+    }
+
+    .tcj-nav-brand__kicker {
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-kicker);
+      font-weight: var(--tcj-weight-medium);
+      text-transform: uppercase;
+      letter-spacing: var(--tcj-tracking-kicker);
+      line-height: var(--tcj-leading-none);
+      color: #fbbf24;
+    }
+
+    .tcj-nav-brand__title {
+      font-family: var(--tcj-font-display);
+      font-size: var(--tcj-size-brand);
+      font-weight: var(--tcj-weight-medium);
+      letter-spacing: var(--tcj-tracking-subtitle);
+      color: #ffffff;
+      line-height: var(--tcj-leading-none);
+    }
+
+    .tcj-nav-brand__title em {
+      font-style: italic;
+      color: #34d399;
+      font-weight: var(--tcj-weight-regular);
+    }
+
+    .tcj-nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      padding: 0.32rem;
+      border-radius: 12px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .tcj-nav-tab {
+      position: relative;
+      overflow: hidden;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.78);
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-btn);
+      font-weight: var(--tcj-weight-regular);
+      line-height: var(--tcj-leading-snug);
+      padding: 0.5rem 0.78rem;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .tcj-nav-tab:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .tcj-nav-tab.is-active {
+      background: #ffffff;
+      color: var(--tcj-ink);
+      font-weight: var(--tcj-weight-medium);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    }
+
+    .tcj-nav-tab.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: var(--tcj-brand-grad);
+    }
+
+    /* =========================================================
+       CONTENEDOR PRINCIPAL Y TARJETAS DE ÍTEMS CON FRANJA DEGRADADA
+       ========================================================= */
+    .tcj-main {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 2.3rem 1.25rem 4rem;
+    }
+
+    .tcj-view[hidden],
+    .tcj-calc-stage[hidden],
+    .tcj-guia-stage[hidden] {
+      display: none !important;
+    }
+
+    .tcj-suite-head {
+      margin-bottom: 1.45rem;
+    }
+
+    .tcj-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-kicker);
+      font-weight: var(--tcj-weight-medium);
+      text-transform: uppercase;
+      letter-spacing: var(--tcj-tracking-kicker);
+      line-height: var(--tcj-leading-snug);
+      color: var(--tcj-body-ink);
+      margin-bottom: 0.35rem;
+    }
+
+    .tcj-eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--tcj-brand-grad);
+    }
+
+    .tcj-page-title {
+      margin: 0;
+      font-family: var(--tcj-font-display);
+      font-size: var(--tcj-size-page-title);
+      font-weight: var(--tcj-weight-medium);
+      line-height: var(--tcj-leading-tight);
+      letter-spacing: var(--tcj-tracking-title);
+      color: var(--tcj-ink);
+    }
+
+    /* Grilla de ítems seleccionables */
+    .tcj-item-menu {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.95rem;
+      margin-bottom: 1.55rem;
+    }
+
+    .tcj-item-menu--two {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tcj-item-btn {
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+      background: #ffffff;
+      border: 1px solid var(--tcj-border);
+      border-radius: 15px;
+      padding: 0.98rem 1.2rem;
+      cursor: pointer;
+      font-family: var(--tcj-font-sans);
+      display: flex;
+      align-items: center;
+      gap: 0.88rem;
+      transition: all 0.22s ease;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.035);
+    }
+
+    .tcj-item-btn:hover {
+      border-color: #cbd5e1;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.07);
+    }
+
+    .tcj-item-btn.is-selected {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.095);
+      transform: translateY(-1px);
+    }
+
+    /* Franja inferior degradada de selección */
+    .tcj-item-btn.is-selected::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: var(--tcj-brand-grad);
+    }
+
+    .tcj-item-btn__icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: #f1f5f9;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.22s ease;
+    }
+
+    /* Personalidad cromática por herramienta al estar activa o en reposo */
+    .tcj-item-btn[data-calc="rus"] .tcj-item-btn__icon,
+    .tcj-item-btn[data-guia="libros"] .tcj-item-btn__icon {
+      background: #e6f7f3;
+      color: #0f766e;
+    }
+    .tcj-item-btn[data-calc="rus"].is-selected .tcj-item-btn__icon,
+    .tcj-item-btn[data-guia="libros"].is-selected .tcj-item-btn__icon {
+      background: #158f76;
+      color: #ffffff;
+    }
+
+    .tcj-item-btn[data-calc="r1"] .tcj-item-btn__icon,
+    .tcj-item-btn[data-guia="test"] .tcj-item-btn__icon {
+      background: #fef7e3;
+      color: #b45309;
+    }
+    .tcj-item-btn[data-calc="r1"].is-selected .tcj-item-btn__icon,
+    .tcj-item-btn[data-guia="test"].is-selected .tcj-item-btn__icon {
+      background: #d97706;
+      color: #ffffff;
+    }
+
+    .tcj-item-btn[data-calc="igv"] .tcj-item-btn__icon {
+      background: #fdecee;
+      color: #be123c;
+    }
+    .tcj-item-btn[data-calc="igv"].is-selected .tcj-item-btn__icon {
+      background: #c81e2b;
+      color: #ffffff;
+    }
+
+    .tcj-item-btn[data-guia="empresas"] .tcj-item-btn__icon {
+      background: #eef2ff;
+      color: #1e40af;
+    }
+    .tcj-item-btn[data-guia="empresas"].is-selected .tcj-item-btn__icon {
+      background: #1e293b;
+      color: #fbbf24;
+    }
+
+    .tcj-item-btn__body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.2rem;
+      min-width: 0;
+    }
+
+    .tcj-item-btn__tag {
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-kicker);
+      font-weight: var(--tcj-weight-medium);
+      text-transform: uppercase;
+      letter-spacing: var(--tcj-tracking-kicker);
+      line-height: var(--tcj-leading-none);
+      color: var(--tcj-muted);
+    }
+
+    .tcj-item-btn[data-calc="rus"].is-selected .tcj-item-btn__tag,
+    .tcj-item-btn[data-guia="libros"].is-selected .tcj-item-btn__tag { color: #0f766e; }
+    .tcj-item-btn[data-calc="r1"].is-selected .tcj-item-btn__tag,
+    .tcj-item-btn[data-guia="test"].is-selected .tcj-item-btn__tag { color: #b45309; }
+    .tcj-item-btn[data-calc="igv"].is-selected .tcj-item-btn__tag { color: #be123c; }
+    .tcj-item-btn[data-guia="empresas"].is-selected .tcj-item-btn__tag { color: var(--tcj-body-ink); }
+
+    .tcj-item-btn__name {
+      font-family: var(--tcj-font-display);
+      font-size: var(--tcj-size-subtitle);
+      font-weight: var(--tcj-weight-medium);
+      letter-spacing: var(--tcj-tracking-subtitle);
+      color: var(--tcj-ink);
+      line-height: var(--tcj-leading-title);
+    }
+
+    .tcj-item-btn.is-selected .tcj-item-btn__name {
+      font-weight: var(--tcj-weight-semibold);
+    }
+
+    /* =========================================================
+       CONSOLAS DE CÁLCULO EJECUTIVAS (GRAFITO + FRANJA DEGRADADA)
+       ========================================================= */
+    .tcj-console {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      background: #ffffff;
+      border: 1px solid var(--tcj-border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 20px 46px rgba(15, 23, 42, 0.08);
+      animation: tcjFade 0.2s ease;
+    }
+
+    /* Franja degradada corporativa en la base de cada módulo */
+    .tcj-console::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: var(--tcj-brand-grad);
+      z-index: 2;
+    }
+
+    @keyframes tcjFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tcj-console__left {
+      padding: 2.25rem 2.15rem 2.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .tcj-console__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .tcj-console__title {
+      margin: 0;
+      font-family: var(--tcj-font-display);
+      font-size: var(--tcj-size-card-title);
+      font-weight: var(--tcj-weight-medium);
+      letter-spacing: var(--tcj-tracking-subtitle);
+      line-height: var(--tcj-leading-title);
+      color: var(--tcj-ink);
+    }
+
+    .tcj-console__pill {
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-kicker);
+      font-weight: var(--tcj-weight-medium);
+      text-transform: uppercase;
+      letter-spacing: var(--tcj-tracking-wide);
+      line-height: var(--tcj-leading-none);
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      background: #e6f7f3;
+      color: #0f766e;
+    }
+
+    .tcj-field-label {
+      display: block;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-caption);
+      font-weight: var(--tcj-weight-medium);
+      text-transform: uppercase;
+      letter-spacing: var(--tcj-tracking-wide);
+      line-height: var(--tcj-leading-snug);
+      color: var(--tcj-body-ink);
+      margin-bottom: 0.55rem;
+    }
+
+    .tcj-field {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      background: #f8fafc;
+      padding: 0 0.8rem 0 1.05rem;
+      transition: all 0.2s ease;
+    }
+
+    .tcj-field:focus-within {
+      border-color: #158f76;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(21, 143, 118, 0.12);
+    }
+
+    .tcj-field__prefix {
+      font-family: var(--tcj-font-numeric);
+      font-size: var(--tcj-size-currency);
+      font-weight: var(--tcj-weight-medium);
+      color: #158f76;
+      margin-right: 0.55rem;
+      user-select: none;
+    }
+
+    .tcj-field__input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 0.92rem 0;
+      font-family: var(--tcj-font-numeric);
+      font-size: var(--tcj-size-input);
+      font-weight: var(--tcj-weight-medium);
+      line-height: var(--tcj-leading-none);
+      color: var(--tcj-ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tcj-field__input:focus { outline: none; }
+    .tcj-field__input::placeholder { color: #94a3b8; font-family: var(--tcj-font-sans); font-weight: var(--tcj-weight-regular); font-size: var(--tcj-size-subtitle); }
+
+    .tcj-field__clear {
+      border: none;
+      background: #e2e8f0;
+      color: var(--tcj-body-ink);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-caption);
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tcj-field__clear:hover { background: #d61f2c; color: #ffffff; }
+
+    .tcj-quick-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+    }
+
+    .tcj-quick-label { font-family: var(--tcj-font-sans); font-size: var(--tcj-size-caption); font-weight: var(--tcj-weight-regular); color: var(--tcj-muted); }
+
+    .tcj-quick-btn {
+      border: 1px solid var(--tcj-border);
+      background: #f8fafc;
+      color: var(--tcj-body-ink);
+      font-family: var(--tcj-font-numeric);
+      font-size: var(--tcj-size-caption);
+      font-weight: var(--tcj-weight-medium);
+      line-height: var(--tcj-leading-snug);
+      padding: 0.26rem 0.65rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tcj-quick-btn:hover { border-color: #158f76; color: #0f766e; background: #e6f7f3; }
+
+    .tcj-console__foot { margin: 0.85rem 0 0; font-family: var(--tcj-font-sans); font-size: var(--tcj-size-caption); font-weight: var(--tcj-weight-regular); line-height: var(--tcj-leading-snug); color: var(--tcj-muted); }
+    .tcj-console__foot strong { color: var(--tcj-ink); font-weight: var(--tcj-weight-emphasis); }
+
+    .tcj-igv-pair {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: end;
+      gap: 0.75rem;
+    }
+
+    .tcj-igv-pair__col .tcj-field__input { font-size: var(--tcj-size-input-compact); padding: 0.82rem 0; }
+    .tcj-igv-pair__swap {
+      width: 36px; height: 36px; margin-bottom: 0.62rem; border-radius: 50%;
+      background: #fef7e3; color: #b45309; display: inline-flex;
+      align-items: center; justify-content: center; font-family: var(--tcj-font-sans); font-size: var(--tcj-size-subtitle); font-weight: var(--tcj-weight-semibold);
+    }
+
+    /* Panel derecho en Grafito Ejecutivo */
+    .tcj-console__right {
+      background: linear-gradient(145deg, #111827 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 2.25rem 2.05rem 2.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: all 0.25s ease;
+    }
+
+    .tcj-console__right.is-cat1 {
+      background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+      box-shadow: inset 4px 0 0 #10b981;
+    }
+
+    .tcj-console__right.is-cat2 {
+      background: linear-gradient(145deg, #18181b 0%, #27272a 100%);
+      box-shadow: inset 4px 0 0 #f59e0b;
+    }
+
+    .tcj-console__right.is-over {
+      background: linear-gradient(145deg, #7f1d1d 0%, #b91c1c 100%);
+      box-shadow: inset 4px 0 0 #fca5a5;
+    }
+
+    .tcj-res-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .tcj-res-badge { font-family: var(--tcj-font-sans); font-size: var(--tcj-size-kicker); font-weight: var(--tcj-weight-medium); text-transform: uppercase; letter-spacing: var(--tcj-tracking-wide); line-height: var(--tcj-leading-none); padding: 0.32rem 0.72rem; border-radius: 999px; background: rgba(255, 255, 255, 0.12); color: #e2e8f0; }
+    .tcj-console__right.is-cat1 .tcj-res-badge { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .tcj-console__right.is-cat2 .tcj-res-badge { background: rgba(245, 158, 11, 0.22); color: #fde68a; }
+    .tcj-res-copy { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.22); color: #ffffff; font-family: var(--tcj-font-sans); font-size: var(--tcj-size-caption); font-weight: var(--tcj-weight-medium); line-height: var(--tcj-leading-none); padding: 0.28rem 0.65rem; border-radius: 6px; cursor: pointer; }
+    .tcj-res-copy:hover { background: rgba(255, 255, 255, 0.2); }
+    .tcj-res-amount { font-family: var(--tcj-font-numeric); font-size: var(--tcj-size-amount); font-weight: var(--tcj-weight-semibold); line-height: var(--tcj-leading-none); letter-spacing: var(--tcj-tracking-title); font-variant-numeric: tabular-nums; margin-bottom: 0.48rem; }
+    .tcj-res-sub { font-family: var(--tcj-font-sans); font-size: var(--tcj-size-body-sm); font-weight: var(--tcj-weight-regular); color: rgba(255, 255, 255, 0.8); line-height: var(--tcj-leading-snug); font-variant-numeric: tabular-nums; }
+
+    /* =========================================================
+       RENTA DE CUARTA CATEGORÍA (Recibos por Honorarios)
+       ========================================================= */
+    .tcj-item-menu--four { grid-template-columns: repeat(2, 1fr); }
+
+    .tcj-item-btn[data-calc="r4"] .tcj-item-btn__icon { background: #eaf1fa; color: #0f4c97; }
+    .tcj-item-btn[data-calc="r4"].is-selected .tcj-item-btn__icon { background: #0f4c97; color: #ffffff; }
+    .tcj-item-btn[data-calc="r4"].is-selected .tcj-item-btn__tag { color: #0f4c97; }
+
+    .tcj-r4-group + .tcj-r4-group { margin-top: 1.35rem; }
+
+    .tcj-r4-toggle {
+      display: inline-grid;
+      grid-template-columns: repeat(2, minmax(96px, 1fr));
+      gap: 4px;
+      padding: 4px;
+      background: #f1f5f9;
+      border: 1px solid var(--tcj-border);
+      border-radius: 12px;
+    }
+
+    .tcj-r4-toggle__btn {
+      border: none;
+      background: transparent;
+      color: var(--tcj-muted);
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-btn);
+      font-weight: var(--tcj-weight-medium);
+      line-height: var(--tcj-leading-snug);
+      padding: 0.48rem 1.25rem;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tcj-r4-toggle__btn:hover { color: var(--tcj-ink); }
+
+    .tcj-r4-toggle__btn.is-active {
+      background: #ffffff;
+      color: var(--tcj-ink);
+      font-weight: var(--tcj-weight-semibold);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .tcj-r4-toggle__btn[data-r4-susp="si"].is-active { color: #0f766e; }
+
+    .tcj-r4-help {
+      margin: 0.55rem 0 0;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-caption);
+      font-weight: var(--tcj-weight-regular);
+      line-height: var(--tcj-leading-snug);
+      color: var(--tcj-muted);
+    }
+
+    .tcj-r4-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 0.52rem;
+      padding-bottom: 0.95rem;
+      margin-bottom: 0.95rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .tcj-r4-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .tcj-r4-row__label { font-family: var(--tcj-font-sans); font-size: var(--tcj-size-body-sm); font-weight: var(--tcj-weight-regular); line-height: var(--tcj-leading-snug); color: rgba(255, 255, 255, 0.74); }
+    .tcj-r4-row__val { font-family: var(--tcj-font-numeric); font-size: var(--tcj-size-body); font-weight: var(--tcj-weight-medium); line-height: var(--tcj-leading-snug); color: #f8fafc; font-variant-numeric: tabular-nums; }
+    .tcj-console__right.is-cat2 #r4-ret { color: #fde68a; }
+
+    .tcj-r4-net-label { display: block; font-family: var(--tcj-font-sans); font-size: var(--tcj-size-kicker); font-weight: var(--tcj-weight-medium); text-transform: uppercase; letter-spacing: var(--tcj-tracking-wide); line-height: var(--tcj-leading-none); color: rgba(255, 255, 255, 0.68); margin-bottom: 0.32rem; }
+
+    /* =========================================================
+       GUÍA EMPRESARIAL: SELECTOR DINÁMICO DE 5 EMPRESAS Y FICHA
+       ========================================================= */
+    .tcj-emp-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .tcj-emp-btn {
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid var(--tcj-border);
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--tcj-font-sans);
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .tcj-emp-btn:hover {
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+    }
+
+    .tcj-emp-btn.is-active {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.09);
+    }
+
+    .tcj-emp-btn.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: var(--tcj-brand-grad);
+    }
+
+    .tcj-emp-btn strong {
+      display: block;
+      font-family: var(--tcj-font-display);
+      font-size: var(--tcj-size-sigla);
+      font-weight: var(--tcj-weight-medium);
+      color: var(--tcj-ink);
+      letter-spacing: var(--tcj-tracking-subtitle);
+      line-height: var(--tcj-leading-tight);
+    }
+
+    .tcj-emp-btn.is-active strong {
+      color: #0f766e;
+      font-weight: var(--tcj-weight-semibold);
+    }
+
+    .tcj-emp-btn span {
+      display: block;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-caption);
+      font-weight: var(--tcj-weight-regular);
+      line-height: var(--tcj-leading-snug);
+      letter-spacing: var(--tcj-tracking-normal);
+      color: var(--tcj-muted);
+      margin-top: 0.2rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tcj-emp-btn.is-active span {
+      color: var(--tcj-body-ink);
+    }
+
+    /* Ficha Ejecutiva de Empresa Seleccionada */
+    .tcj-emp-dossier {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid var(--tcj-border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+      animation: tcjFade 0.22s ease;
+    }
+
+    .tcj-emp-dossier::after {
+      content: "";
+      display: block;
+      height: 4px;
+      background: var(--tcj-brand-grad);
+    }
+
+    .tcj-emp-banner {
+      background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 1.4rem 1.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .tcj-emp-banner__kicker {
+      display: block;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-kicker);
+      font-weight: var(--tcj-weight-medium);
+      text-transform: uppercase;
+      letter-spacing: var(--tcj-tracking-kicker);
+      line-height: var(--tcj-leading-snug);
+      color: #34d399;
+      margin-bottom: 0.28rem;
+    }
+
+    .tcj-emp-banner__title {
+      margin: 0;
+      font-family: var(--tcj-font-display);
+      font-size: var(--tcj-size-card-title);
+      font-weight: var(--tcj-weight-medium);
+      letter-spacing: var(--tcj-tracking-subtitle);
+      line-height: var(--tcj-leading-title);
+    }
+
+    .tcj-emp-banner__badge {
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-kicker);
+      font-weight: var(--tcj-weight-medium);
+      text-transform: uppercase;
+      letter-spacing: var(--tcj-tracking-wide);
+      line-height: var(--tcj-leading-none);
+      padding: 0.36rem 0.82rem;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.14);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      white-space: nowrap;
+    }
+
+    /* Bloque introductorio íntegro (ej. S.R.L.) */
+    .tcj-emp-overview {
+      padding: 1.3rem 1.65rem;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--tcj-border);
+    }
+
+    .tcj-emp-overview p {
+      margin: 0;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-body);
+      font-weight: var(--tcj-weight-regular);
+      line-height: var(--tcj-leading-body);
+      letter-spacing: var(--tcj-tracking-normal);
+      color: var(--tcj-body-ink);
+      border-left: 3px solid #158f76;
+      padding-left: 1.05rem;
+    }
+
+    .tcj-emp-overview strong {
+      color: var(--tcj-ink);
+      font-weight: var(--tcj-weight-emphasis);
+    }
+
+    .tcj-emp-subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.78rem 1.65rem;
+      background: #fcfcfd;
+      border-bottom: 1px solid #eef2f7;
+      flex-wrap: wrap;
+    }
+
+    .tcj-emp-subbar__title {
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-kicker);
+      font-weight: var(--tcj-weight-medium);
+      text-transform: uppercase;
+      letter-spacing: var(--tcj-tracking-kicker);
+      line-height: var(--tcj-leading-snug);
+      color: var(--tcj-muted);
+    }
+
+    .tcj-emp-nav-arrows {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .tcj-emp-arrow {
+      border: 1px solid var(--tcj-border);
+      background: #ffffff;
+      color: var(--tcj-body-ink);
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-caption);
+      font-weight: var(--tcj-weight-medium);
+      line-height: var(--tcj-leading-snug);
+      padding: 0.3rem 0.72rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tcj-emp-arrow:hover {
+      border-color: #158f76;
+      color: #0f766e;
+      background: #e6f7f3;
+    }
+
+    /* Cuadrícula simétrica de 2 columnas para las características */
+    .tcj-emp-traits {
+      list-style: none;
+      margin: 0;
+      padding: 1.45rem 1.65rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .tcj-emp-trait {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      background: #f8fafc;
+      border: 1px solid var(--tcj-border);
+      border-radius: 12px;
+      padding: 0.94rem 1.08rem;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-body-sm);
+      font-weight: var(--tcj-weight-regular);
+      line-height: var(--tcj-leading-body);
+      letter-spacing: var(--tcj-tracking-normal);
+      color: var(--tcj-body-ink);
+    }
+
+    .tcj-emp-trait strong {
+      color: var(--tcj-ink);
+      font-weight: var(--tcj-weight-emphasis);
+    }
+
+    .tcj-emp-trait__dot {
+      width: 24px;
+      height: 24px;
+      margin-top: 1px;
+      border-radius: 6px;
+      background: rgba(21, 143, 118, 0.12);
+      color: #0f766e;
+      font-family: var(--tcj-font-numeric);
+      font-size: var(--tcj-size-caption);
+      font-weight: var(--tcj-weight-medium);
+      line-height: var(--tcj-leading-none);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Fila inferior de ancho completo para el requisito de denominación/siglas */
+    .tcj-emp-trait--legal {
+      grid-column: 1 / -1;
+      background: #fffbeb;
+      border-color: rgba(217, 119, 6, 0.26);
+      align-items: center;
+    }
+
+    .tcj-emp-trait--legal .tcj-emp-trait__dot {
+      background: rgba(217, 119, 6, 0.15);
+      color: #b45309;
+      width: auto;
+      padding: 0 0.58rem;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-micro);
+      font-weight: var(--tcj-weight-medium);
+      letter-spacing: var(--tcj-tracking-wide);
+      text-transform: uppercase;
+    }
+
+    /* Botones de Regímenes (NRUS, RER, RMT, RG) con franja degradada activa */
+    .tcj-reg-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.7rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .tcj-reg-btn {
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid var(--tcj-border);
+      border-radius: 14px;
+      padding: 0.92rem 1.02rem;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--tcj-font-sans);
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .tcj-reg-btn:hover {
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+    }
+
+    .tcj-reg-btn.is-active {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.09);
+    }
+
+    .tcj-reg-btn.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: var(--tcj-brand-grad);
+    }
+
+    .tcj-reg-btn strong {
+      display: block;
+      font-family: var(--tcj-font-display);
+      font-size: var(--tcj-size-sigla);
+      font-weight: var(--tcj-weight-medium);
+      letter-spacing: var(--tcj-tracking-subtitle);
+      line-height: var(--tcj-leading-tight);
+      color: var(--tcj-ink);
+    }
+
+    .tcj-reg-btn.is-active strong {
+      color: #0f766e;
+      font-weight: var(--tcj-weight-semibold);
+    }
+
+    .tcj-reg-btn span {
+      display: block;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-caption);
+      font-weight: var(--tcj-weight-regular);
+      line-height: var(--tcj-leading-snug);
+      color: var(--tcj-muted);
+      margin-top: 0.2rem;
+    }
+
+    .tcj-reg-btn.is-active span { color: var(--tcj-body-ink); }
+
+    .tcj-lib-card {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid var(--tcj-border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+      animation: tcjFade 0.2s ease;
+    }
+
+    .tcj-lib-card::after {
+      content: "";
+      display: block;
+      height: 4px;
+      background: var(--tcj-brand-grad);
+    }
+
+    .tcj-lib-banner {
+      background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .tcj-lib-banner h2 { margin: 0; font-family: var(--tcj-font-display); font-size: var(--tcj-size-card-title); font-weight: var(--tcj-weight-medium); letter-spacing: var(--tcj-tracking-subtitle); line-height: var(--tcj-leading-title); }
+    .tcj-lib-banner p { margin: 0.24rem 0 0; font-family: var(--tcj-font-sans); font-size: var(--tcj-size-body-sm); font-weight: var(--tcj-weight-regular); line-height: var(--tcj-leading-snug); color: rgba(255, 255, 255, 0.76); }
+    .tcj-lib-badge {
+      font-family: var(--tcj-font-sans); font-size: var(--tcj-size-kicker); font-weight: var(--tcj-weight-medium); text-transform: uppercase; letter-spacing: var(--tcj-tracking-wide); line-height: var(--tcj-leading-none);
+      padding: 0.34rem 0.78rem; border-radius: 999px;
+      background: rgba(251, 191, 36, 0.14); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.3);
+    }
+
+    .tcj-lib-cols-head {
+      display: grid;
+      grid-template-columns: 38% 62%;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--tcj-border);
+      padding: 0.75rem 1.6rem;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-kicker);
+      font-weight: var(--tcj-weight-medium);
+      text-transform: uppercase;
+      letter-spacing: var(--tcj-tracking-kicker);
+      line-height: var(--tcj-leading-snug);
+      color: var(--tcj-muted);
+    }
+
+    .tcj-lib-cols-head span:last-child {
+      padding-left: 1.5rem;
+    }
+
+    .tcj-lib-row {
+      display: grid;
+      grid-template-columns: 38% 62%;
+      padding: 1.38rem 1.6rem;
+      border-bottom: 1px solid var(--tcj-border);
+      align-items: center;
+    }
+
+    .tcj-lib-row:last-child { border-bottom: none; }
+
+    .tcj-lib-col-left {
+      padding-right: 1.5rem;
+      border-right: 1px solid #eef2f7;
+    }
+
+    .tcj-lib-col-right {
+      padding-left: 1.5rem;
+    }
+
+    .tcj-lib-tag {
+      display: inline-block; font-family: var(--tcj-font-sans); font-size: var(--tcj-size-micro); font-weight: var(--tcj-weight-medium); text-transform: uppercase;
+      letter-spacing: var(--tcj-tracking-wide); line-height: var(--tcj-leading-none); color: #0f766e; background: #e6f7f3;
+      padding: 0.25rem 0.62rem; border-radius: 6px; margin-bottom: 0.45rem;
+    }
+
+    .tcj-lib-limit { margin: 0; font-family: var(--tcj-font-display); font-size: var(--tcj-size-subtitle); font-weight: var(--tcj-weight-medium); letter-spacing: var(--tcj-tracking-subtitle); color: var(--tcj-ink); line-height: var(--tcj-leading-snug); }
+
+    .tcj-lib-books {
+      list-style: none; margin: 0; padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .tcj-lib-book {
+      width: 100%;
+      min-height: 44px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.6rem;
+      background: #f8fafc;
+      border: 1px solid var(--tcj-border);
+      border-radius: 10px;
+      padding: 0.55rem 0.9rem;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-body-sm);
+      font-weight: var(--tcj-weight-regular);
+      color: var(--tcj-graphite);
+      text-align: left;
+      line-height: var(--tcj-leading-snug);
+    }
+
+    .tcj-lib-book::before {
+      content: "✓";
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(21, 143, 118, 0.14);
+      color: #0f766e;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-kicker);
+      font-weight: var(--tcj-weight-semibold);
+      line-height: var(--tcj-leading-none);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tcj-lib-note {
+      margin: 0; font-family: var(--tcj-font-sans); font-size: var(--tcj-size-body-sm); font-weight: var(--tcj-weight-regular); line-height: var(--tcj-leading-body); color: var(--tcj-body-ink);
+      background: #f8fafc; border: 1px solid var(--tcj-border); border-left: 3px solid #158f76;
+      padding: 0.92rem 1.08rem; border-radius: 10px;
+    }
+
+    /* =========================================================
+       FAQ & GLOSARIO EQUILIBRADOS
+       ========================================================= */
+    .tcj-search-bar {
+      background: #ffffff; border: 1px solid var(--tcj-border); border-radius: 16px;
+      padding: 0.95rem 1.15rem; margin-bottom: 1.3rem;
+      display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.035);
+    }
+
+    .tcj-search-input {
+      flex: 1 1 240px; border: 1.5px solid #cbd5e1; border-radius: 10px;
+      padding: 0.68rem 0.95rem; font-family: var(--tcj-font-sans); font-size: var(--tcj-size-body); font-weight: var(--tcj-weight-regular); line-height: var(--tcj-leading-snug); color: var(--tcj-ink); background: #f8fafc;
+    }
+
+    .tcj-search-input:focus { outline: none; border-color: #158f76; background: #ffffff; }
+
+    .tcj-chip-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tcj-chip {
+      position: relative; overflow: hidden;
+      border: 1px solid var(--tcj-border); background: #f8fafc; color: var(--tcj-body-ink);
+      font-family: var(--tcj-font-sans); font-size: var(--tcj-size-btn); font-weight: var(--tcj-weight-regular); line-height: var(--tcj-leading-snug); padding: 0.42rem 0.85rem; border-radius: 999px; cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .tcj-chip:hover { border-color: #cbd5e1; color: var(--tcj-ink); }
+    .tcj-chip.is-active { background: #1e293b; border-color: #1e293b; color: #ffffff; font-weight: var(--tcj-weight-medium); }
+
+    .tcj-faq-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .tcj-faq-item {
+      position: relative; background: #ffffff; border: 1px solid var(--tcj-border);
+      border-radius: 14px; overflow: hidden; transition: box-shadow 0.2s ease;
+    }
+    .tcj-faq-item.is-open { box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06); }
+    .tcj-faq-item.is-open::after {
+      content: ""; display: block; height: 3px; background: var(--tcj-brand-grad);
+    }
+    .tcj-faq-btn {
+      width: 100%; background: transparent; border: none; padding: 1.12rem 1.3rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      text-align: left; cursor: pointer; font-family: var(--tcj-font-sans);
+    }
+    .tcj-faq-q { font-family: var(--tcj-font-display); font-size: var(--tcj-size-subtitle); font-weight: var(--tcj-weight-medium); letter-spacing: var(--tcj-tracking-subtitle); line-height: var(--tcj-leading-snug); color: var(--tcj-ink); }
+    .tcj-faq-cat { display: block; font-family: var(--tcj-font-sans); font-size: var(--tcj-size-micro); font-weight: var(--tcj-weight-medium); text-transform: uppercase; letter-spacing: var(--tcj-tracking-kicker); line-height: var(--tcj-leading-none); color: #0f766e; margin-bottom: 0.26rem; }
+    .tcj-faq-icon { width: 28px; height: 28px; border-radius: 50%; background: #f1f5f9; color: var(--tcj-body-ink); display: inline-flex; align-items: center; justify-content: center; font-family: var(--tcj-font-sans); font-size: var(--tcj-size-subtitle); font-weight: var(--tcj-weight-medium); line-height: var(--tcj-leading-none); flex-shrink: 0; transition: all 0.22s ease; }
+    .tcj-faq-item.is-open .tcj-faq-icon { transform: rotate(45deg); background: #158f76; color: #ffffff; }
+    .tcj-faq-body { display: none; padding: 0.92rem 1.3rem 1.25rem; font-family: var(--tcj-font-sans); font-size: var(--tcj-size-body); font-weight: var(--tcj-weight-regular); line-height: var(--tcj-leading-body); color: var(--tcj-body-ink); border-top: 1px solid #f1f5f9; }
+    .tcj-faq-item.is-open .tcj-faq-body { display: block; }
+
+    .tcj-glos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); gap: 1rem; }
+    .tcj-glos-card {
+      position: relative; overflow: hidden;
+      background: #ffffff; border: 1px solid var(--tcj-border); border-radius: 16px;
+      padding: 1.35rem 1.28rem 1.28rem; display: flex; flex-direction: column; gap: 0.55rem;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.035);
+    }
+    .tcj-glos-card::before {
+      content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--tcj-brand-grad);
+    }
+    .tcj-glos-top { display: flex; align-items: center; justify-content: space-between; }
+    .tcj-glos-sigla { font-family: var(--tcj-font-display); font-size: var(--tcj-size-sigla); font-weight: var(--tcj-weight-medium); letter-spacing: var(--tcj-tracking-subtitle); line-height: var(--tcj-leading-tight); color: var(--tcj-ink); background: #f1f5f9; border: 1px solid var(--tcj-border); padding: 0.22rem 0.68rem; border-radius: 8px; }
+    .tcj-glos-tag { font-family: var(--tcj-font-sans); font-size: var(--tcj-size-micro); font-weight: var(--tcj-weight-medium); text-transform: uppercase; color: #0f766e; letter-spacing: var(--tcj-tracking-wide); line-height: var(--tcj-leading-none); }
+    .tcj-glos-title { margin: 0; font-family: var(--tcj-font-display); font-size: var(--tcj-size-subtitle); font-weight: var(--tcj-weight-medium); letter-spacing: var(--tcj-tracking-subtitle); line-height: var(--tcj-leading-snug); color: var(--tcj-graphite); }
+    .tcj-glos-def { margin: 0; font-family: var(--tcj-font-sans); font-size: var(--tcj-size-body-sm); font-weight: var(--tcj-weight-regular); line-height: var(--tcj-leading-body); color: var(--tcj-body-ink); }
+
+    /* =========================================================
+       CRONOGRAMA DE VENCIMIENTOS SUNAT
+       ========================================================= */
+    .tcj-page-sub {
+      margin: 0.42rem 0 0;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-body);
+      font-weight: var(--tcj-weight-regular);
+      line-height: var(--tcj-leading-snug);
+      color: var(--tcj-muted);
+    }
+
+    .tcj-cron-controls {
+      padding: 2.15rem 2.1rem 2.3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.45rem;
+    }
+
+    .tcj-cron-top {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.15rem;
+      align-items: end;
+    }
+
+    .tcj-cron-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tcj-cron-year {
+      display: inline-grid;
+      grid-template-columns: repeat(2, minmax(84px, 1fr));
+      gap: 4px;
+      padding: 4px;
+      background: #f1f5f9;
+      border: 1px solid var(--tcj-border);
+      border-radius: 12px;
+    }
+
+    .tcj-cron-year__btn {
+      border: none;
+      background: transparent;
+      color: var(--tcj-muted);
+      font-family: var(--tcj-font-numeric);
+      font-size: var(--tcj-size-body);
+      font-weight: var(--tcj-weight-medium);
+      line-height: var(--tcj-leading-snug);
+      padding: 0.5rem 1.1rem;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tcj-cron-year__btn:hover { color: var(--tcj-ink); }
+
+    .tcj-cron-year__btn.is-active {
+      background: #ffffff;
+      color: var(--tcj-ink);
+      font-weight: var(--tcj-weight-semibold);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .tcj-cron-select {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      background-color: #f8fafc;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.9rem center;
+      padding: 0.68rem 2.4rem 0.68rem 0.95rem;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-body);
+      font-weight: var(--tcj-weight-medium);
+      line-height: var(--tcj-leading-snug);
+      color: var(--tcj-ink);
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .tcj-cron-select:focus {
+      outline: none;
+      border-color: #158f76;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(21, 143, 118, 0.12);
+    }
+
+    .tcj-cron-ruc-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.5rem;
+    }
+
+    .tcj-cron-ruc-btn {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--tcj-border);
+      background: #f8fafc;
+      color: var(--tcj-body-ink);
+      font-family: var(--tcj-font-numeric);
+      font-size: var(--tcj-size-subtitle);
+      font-weight: var(--tcj-weight-medium);
+      line-height: var(--tcj-leading-none);
+      min-height: 42px;
+      padding: 0.55rem 0.4rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tcj-cron-ruc-btn:hover {
+      border-color: #cbd5e1;
+      background: #ffffff;
+      color: var(--tcj-ink);
+    }
+
+    .tcj-cron-ruc-btn.is-active {
+      background: #1e293b;
+      border-color: #1e293b;
+      color: #ffffff;
+      font-weight: var(--tcj-weight-semibold);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+    }
+
+    .tcj-cron-ruc-btn.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: var(--tcj-brand-grad);
+    }
+
+    .tcj-cron-ruc-btn--bc {
+      grid-column: 1 / -1;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-btn);
+      letter-spacing: var(--tcj-tracking-normal);
+      padding: 0.62rem 1rem;
+    }
+
+    .tcj-cron-meta {
+      display: block;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-body-sm);
+      font-weight: var(--tcj-weight-regular);
+      line-height: var(--tcj-leading-snug);
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 0.48rem;
+    }
+
+    .tcj-cron-date {
+      display: block;
+      font-family: var(--tcj-font-display);
+      font-size: var(--tcj-size-page-title);
+      font-weight: var(--tcj-weight-medium);
+      line-height: var(--tcj-leading-tight);
+      letter-spacing: var(--tcj-tracking-title);
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tcj-cron-notice {
+      margin: 0;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-body);
+      font-weight: var(--tcj-weight-regular);
+      line-height: var(--tcj-leading-body);
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .tcj-console__right [hidden] { display: none !important; }
+
+    /* =========================================================
+       SERVICIOS Y CONTACTO (3 TARJETAS + REDES DIRECTAS)
+       ========================================================= */
+    .tcj-serv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.1rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .tcj-serv-card {
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid var(--tcj-border);
+      border-radius: 18px;
+      padding: 1.5rem 1.4rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tcj-serv-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3.5px;
+      background: var(--tcj-brand-grad);
+    }
+
+    .tcj-serv-card:hover {
+      transform: translateY(-2px);
+      border-color: #cbd5e1;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.09);
+    }
+
+    .tcj-serv-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .tcj-serv-icon--teal { background: #e6f7f3; color: #0f766e; }
+    .tcj-serv-icon--blue { background: #eaf1fa; color: #0f4c97; }
+    .tcj-serv-icon--gold { background: #fef7e3; color: #b45309; }
+
+    .tcj-serv-title {
+      margin: 0 0 0.55rem;
+      font-family: var(--tcj-font-display);
+      font-size: var(--tcj-size-sigla);
+      font-weight: var(--tcj-weight-medium);
+      line-height: var(--tcj-leading-title);
+      letter-spacing: var(--tcj-tracking-subtitle);
+      color: var(--tcj-ink);
+    }
+
+    .tcj-serv-desc {
+      margin: 0 0 1.25rem;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-body-sm);
+      font-weight: var(--tcj-weight-regular);
+      line-height: var(--tcj-leading-body);
+      color: var(--tcj-body-ink);
+      flex-grow: 1;
+    }
+
+    .tcj-serv-foot {
+      padding-top: 0.9rem;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+    }
+
+    .tcj-serv-consult {
+      border: 1px solid var(--tcj-border);
+      background: #f8fafc;
+      color: var(--tcj-body-ink);
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-caption);
+      font-weight: var(--tcj-weight-medium);
+      line-height: var(--tcj-leading-snug);
+      letter-spacing: var(--tcj-tracking-normal);
+      padding: 0.38rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tcj-serv-consult:hover {
+      background: #158f76;
+      border-color: #158f76;
+      color: #ffffff;
+    }
+
+    .tcj-serv-contact {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      border-radius: 22px;
+      padding: 2.35rem 2rem 2.2rem;
+      text-align: center;
+      box-shadow: 0 20px 46px rgba(15, 23, 42, 0.085);
+    }
+
+    .tcj-serv-contact [hidden] { display: none !important; }
+
+    .tcj-serv-contact::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: var(--tcj-brand-grad);
+    }
+
+    @keyframes tcjContactBorderFlash {
+      0% {
+        border-color: rgba(52, 211, 153, 0.15);
+        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0), 0 20px 46px rgba(15, 23, 42, 0.085);
+      }
+      28% {
+        border-color: #34d399;
+        box-shadow: 0 0 0 5px rgba(52, 211, 153, 0.36), 0 0 28px rgba(22, 156, 130, 0.42), 0 20px 46px rgba(15, 23, 42, 0.15);
+      }
+      58% {
+        border-color: #fbbf24;
+        box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.3), 0 0 20px rgba(251, 191, 36, 0.24), 0 20px 46px rgba(15, 23, 42, 0.12);
+      }
+      100% {
+        border-color: rgba(52, 211, 153, 0.32);
+        box-shadow: 0 20px 46px rgba(15, 23, 42, 0.085);
+      }
+    }
+
+    .tcj-serv-contact.is-flashing {
+      border-color: rgba(52, 211, 153, 0.32);
+      animation: tcjContactBorderFlash 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tcj-serv-contact__kicker {
+      display: inline-block;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-kicker);
+      font-weight: var(--tcj-weight-medium);
+      text-transform: uppercase;
+      letter-spacing: var(--tcj-tracking-kicker);
+      line-height: var(--tcj-leading-none);
+      color: #34d399;
+      margin-bottom: 0.5rem;
+    }
+
+    .tcj-serv-contact__title {
+      margin: 0;
+      font-family: var(--tcj-font-display);
+      font-size: var(--tcj-size-card-title);
+      font-weight: var(--tcj-weight-medium);
+      line-height: var(--tcj-leading-title);
+      letter-spacing: var(--tcj-tracking-subtitle);
+      color: #ffffff;
+    }
+
+    .tcj-serv-contact__sub {
+      margin: 0.45rem auto 1.35rem;
+      max-width: 520px;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-body);
+      font-weight: var(--tcj-weight-regular);
+      line-height: var(--tcj-leading-snug);
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    @keyframes tcjTopicPop {
+      0% { opacity: 0; transform: translateY(4px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .tcj-serv-topic-wrap {
+      margin: 0 auto 1.25rem;
+    }
+
+    .tcj-serv-topic {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.42rem 0.98rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-caption);
+      font-weight: var(--tcj-weight-regular);
+      line-height: var(--tcj-leading-snug);
+      color: #a7f3d0;
+      animation: tcjTopicPop 0.25s ease;
+    }
+
+    .tcj-serv-topic strong {
+      font-weight: var(--tcj-weight-medium);
+      color: #ffffff;
+    }
+
+    .tcj-serv-topic__dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
+      flex-shrink: 0;
+    }
+
+    .tcj-serv-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .tcj-serv-social {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      min-width: 220px;
+      padding: 0.78rem 1.45rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-btn);
+      font-weight: var(--tcj-weight-medium);
+      line-height: var(--tcj-leading-snug);
+      letter-spacing: var(--tcj-tracking-normal);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .tcj-serv-social:hover { transform: translateY(-2px); }
+
+    .tcj-serv-social--fb {
+      background: #1877f2;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 20px rgba(24, 119, 242, 0.28);
+    }
+
+    .tcj-serv-social--fb:hover {
+      background: #166fe5;
+      box-shadow: 0 12px 24px rgba(24, 119, 242, 0.38);
+    }
+
+    .tcj-serv-social--tt {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .tcj-serv-social--tt:hover {
+      background: #f8fafc;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .tcj-serv-note {
+      margin: 0;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-caption);
+      font-weight: var(--tcj-weight-regular);
+      line-height: var(--tcj-leading-snug);
+      color: rgba(255, 255, 255, 0.56);
+    }
+
+    /* =========================================================
+       PUENTE DISCRETO EN CALCULADORAS DIRECTAS
+       ========================================================= */
+    .tcj-calc-bridge {
+      margin: 1.35rem 0 0;
+      text-align: center;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-body-sm);
+      font-weight: var(--tcj-weight-regular);
+      line-height: var(--tcj-leading-snug);
+      color: var(--tcj-muted);
+    }
+
+    .tcj-calc-bridge__link {
+      border: none;
+      background: transparent;
+      padding: 0.1rem 0.25rem;
+      margin-left: 0.15rem;
+      color: #0f766e;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-body-sm);
+      font-weight: var(--tcj-weight-medium);
+      line-height: var(--tcj-leading-snug);
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: rgba(21, 143, 118, 0.35);
+      text-underline-offset: 3px;
+      transition: color 0.18s ease, text-decoration-color 0.18s ease;
+    }
+
+    .tcj-calc-bridge__link:hover {
+      color: var(--tcj-ink);
+      text-decoration-color: #158f76;
+    }
+
+    /* =========================================================
+       GUÍA EMPRESARIAL: TEST DE RÉGIMEN EN 3 PASOS
+       ========================================================= */
+    .tcj-test-console {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.28fr 0.72fr;
+      background: #ffffff;
+      border: 1px solid var(--tcj-border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 20px 46px rgba(15, 23, 42, 0.08);
+      animation: tcjFade 0.2s ease;
+    }
+
+    .tcj-test-console [hidden] { display: none !important; }
+
+    .tcj-test-console::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: var(--tcj-brand-grad);
+      z-index: 2;
+    }
+
+    .tcj-test-steps {
+      padding: 1.85rem 1.9rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .tcj-test-step {
+      display: flex;
+      flex-direction: column;
+      gap: 0.62rem;
+    }
+
+    .tcj-test-step + .tcj-test-step {
+      padding-top: 1.2rem;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .tcj-test-step__head {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+    }
+
+    .tcj-test-step__num {
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-micro);
+      font-weight: var(--tcj-weight-medium);
+      text-transform: uppercase;
+      letter-spacing: var(--tcj-tracking-wide);
+      line-height: var(--tcj-leading-none);
+      color: #0f766e;
+      background: #e6f7f3;
+      padding: 0.24rem 0.56rem;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .tcj-test-step__q {
+      margin: 0;
+      font-family: var(--tcj-font-display);
+      font-size: var(--tcj-size-subtitle);
+      font-weight: var(--tcj-weight-medium);
+      line-height: var(--tcj-leading-snug);
+      letter-spacing: var(--tcj-tracking-subtitle);
+      color: var(--tcj-ink);
+    }
+
+    .tcj-test-opts {
+      display: grid;
+      gap: 0.52rem;
+    }
+
+    .tcj-test-opts--two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tcj-test-opt {
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+      border: 1px solid var(--tcj-border);
+      background: #f8fafc;
+      color: var(--tcj-body-ink);
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-btn);
+      font-weight: var(--tcj-weight-regular);
+      line-height: var(--tcj-leading-snug);
+      padding: 0.68rem 0.9rem;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tcj-test-opt:hover {
+      border-color: #cbd5e1;
+      background: #ffffff;
+      color: var(--tcj-ink);
+    }
+
+    .tcj-test-opt.is-active {
+      background: #1e293b;
+      border-color: #1e293b;
+      color: #ffffff;
+      font-weight: var(--tcj-weight-medium);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+    }
+
+    .tcj-test-opt.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: var(--tcj-brand-grad);
+    }
+
+    .tcj-test-opt--full {
+      grid-column: 1 / -1;
+    }
+
+    .tcj-test-subchoice {
+      margin-top: 0.3rem;
+      padding: 0.72rem 0.85rem;
+      background: #fffbeb;
+      border: 1px solid rgba(217, 119, 6, 0.25);
+      border-radius: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+    }
+
+    .tcj-test-subchoice__label {
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-caption);
+      font-weight: var(--tcj-weight-medium);
+      line-height: var(--tcj-leading-snug);
+      color: #92400e;
+    }
+
+    .tcj-test-subchoice__btns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem;
+    }
+
+    .tcj-test-subbtn {
+      border: 1px solid rgba(217, 119, 6, 0.28);
+      background: #ffffff;
+      color: var(--tcj-body-ink);
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-caption);
+      font-weight: var(--tcj-weight-regular);
+      line-height: var(--tcj-leading-snug);
+      padding: 0.46rem 0.68rem;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .tcj-test-subbtn.is-active {
+      background: #b45309;
+      border-color: #b45309;
+      color: #ffffff;
+      font-weight: var(--tcj-weight-medium);
+    }
+
+    .tcj-test-result {
+      background: linear-gradient(145deg, #111827 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 2rem 1.85rem 2.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: all 0.25s ease;
+    }
+
+    .tcj-test-result.is-ready {
+      box-shadow: inset 4px 0 0 #10b981;
+    }
+
+    .tcj-test-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-kicker);
+      font-weight: var(--tcj-weight-medium);
+      text-transform: uppercase;
+      letter-spacing: var(--tcj-tracking-wide);
+      line-height: var(--tcj-leading-none);
+      padding: 0.34rem 0.74rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+    }
+
+    .tcj-test-badge--ready {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
+
+    .tcj-test-empty {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .tcj-test-empty__title {
+      margin: 0.2rem 0 0;
+      font-family: var(--tcj-font-display);
+      font-size: var(--tcj-size-card-title);
+      font-weight: var(--tcj-weight-medium);
+      line-height: var(--tcj-leading-title);
+      letter-spacing: var(--tcj-tracking-subtitle);
+      color: #ffffff;
+    }
+
+    .tcj-test-empty__desc {
+      margin: 0;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-body-sm);
+      font-weight: var(--tcj-weight-regular);
+      line-height: var(--tcj-leading-body);
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    .tcj-test-done {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .tcj-test-done__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .tcj-test-reset {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-caption);
+      font-weight: var(--tcj-weight-medium);
+      line-height: var(--tcj-leading-none);
+      padding: 0.28rem 0.64rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .tcj-test-reset:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .tcj-test-done__title {
+      display: block;
+      margin-top: 0.15rem;
+      font-family: var(--tcj-font-display);
+      font-size: var(--tcj-size-card-title);
+      font-weight: var(--tcj-weight-medium);
+      line-height: var(--tcj-leading-title);
+      letter-spacing: var(--tcj-tracking-subtitle);
+      color: #ffffff;
+    }
+
+    .tcj-test-done__desc {
+      margin: 0;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-body-sm);
+      font-weight: var(--tcj-weight-regular);
+      line-height: var(--tcj-leading-body);
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .tcj-test-done__actions {
+      margin-top: 0.45rem;
+      padding-top: 0.95rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .tcj-test-consult {
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      background: #158f76;
+      color: #ffffff;
+      font-family: var(--tcj-font-sans);
+      font-size: var(--tcj-size-caption);
+      font-weight: var(--tcj-weight-medium);
+      line-height: var(--tcj-leading-snug);
+      letter-spacing: var(--tcj-tracking-normal);
+      padding: 0.48rem 1rem;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tcj-test-consult:hover {
+      background: #0f766e;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 860px) {
+      .tcj-item-menu, .tcj-item-menu--two, .tcj-emp-traits, .tcj-console, .tcj-test-console, .tcj-test-opts--two, .tcj-test-subchoice__btns, .tcj-igv-pair, .tcj-lib-row, .tcj-lib-books, .tcj-cron-top, .tcj-serv-grid {
+        grid-template-columns: 1fr;
+      }
+      .tcj-lib-cols-head { display: none; }
+      .tcj-lib-row { gap: 0.85rem; align-items: start; }
+      .tcj-lib-col-left { padding-right: 0; border-right: none; }
+      .tcj-lib-col-right { padding-left: 0; }
+      .tcj-emp-bar, .tcj-reg-bar { grid-template-columns: repeat(2, 1fr); }
+      .tcj-igv-pair__swap { margin: 0 auto; }
+      .tcj-console__left, .tcj-console__right, .tcj-cron-controls, .tcj-test-steps, .tcj-test-result { padding: 1.55rem 1.4rem 1.7rem; }
+      .tcj-serv-contact { padding: 1.85rem 1.35rem 1.75rem; }
+      .tcj-serv-social { width: 100%; }
+      .tcj-nav-brand__crest { width: 50px; height: 50px; }
+      .tcj-nav-brand__logo { width: 46px; height: 46px; }
+    }
+  </style>
+</head>
+<body class="tcj-corp">
+
+  <!-- HEADER CORPORATIVO CON SELLO CIRCULAR INTEGRADO -->
+  <header class="tcj-header">
+    <div class="tcj-header__inner">
+      <a href="#inicio" class="tcj-nav-brand" onclick="return false;" aria-label="TuConta Junior">
+        <span class="tcj-nav-brand__crest">
+          <img src="ASSETS/logo.png" alt="Emblema TuConta Junior" class="tcj-nav-brand__logo" />
+        </span>
+        <span class="tcj-nav-brand__divider" aria-hidden="true"></span>
+        <span class="tcj-nav-brand__meta">
+          <span class="tcj-nav-brand__kicker">Plataforma Tributaria</span>
+          <span class="tcj-nav-brand__title">TuConta <em>Junior</em></span>
+        </span>
+      </a>
+
+      <nav class="tcj-nav-tabs" role="tablist" aria-label="Menú principal TuConta Junior">
+        <button type="button" class="tcj-nav-tab is-active" data-tab="calculadoras" role="tab" aria-selected="true">
+          Calculadoras Directas
+        </button>
+        <button type="button" class="tcj-nav-tab" data-tab="cronograma" role="tab" aria-selected="false">
+          Cronograma SUNAT
+        </button>
+        <button type="button" class="tcj-nav-tab" data-tab="guia" role="tab" aria-selected="false">
+          Guía Empresarial
+        </button>
+        <button type="button" class="tcj-nav-tab" data-tab="faq" role="tab" aria-selected="false">
+          Preguntas Frecuentes
+        </button>
+        <button type="button" class="tcj-nav-tab" data-tab="glosario" role="tab" aria-selected="false">
+          Glosario Tributario
+        </button>
+        <button type="button" class="tcj-nav-tab" data-tab="servicios" role="tab" aria-selected="false">
+          Servicios y Contacto
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="tcj-main">
+
+    <!-- =====================================================
+         SECCIÓN 1: CALCULADORAS DIRECTAS (ÍTEMS INDIVIDUALES)
+         ===================================================== -->
+    <section id="tab-calculadoras" class="tcj-view">
+      <div class="tcj-suite-head">
+        <span class="tcj-eyebrow">Selecciona una herramienta</span>
+        <h1 class="tcj-page-title">Calculadoras Directas</h1>
+      </div>
+
+      <div class="tcj-item-menu tcj-item-menu--four" role="tablist" aria-label="Elegir calculadora">
+        <button type="button" class="tcj-item-btn" data-calc="rus" role="tab" aria-selected="false">
+          <span class="tcj-item-btn__icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="12" y2="13"/><line x1="7" y1="17" x2="10" y2="17"/></svg>
+          </span>
+          <span class="tcj-item-btn__body">
+            <span class="tcj-item-btn__tag">Régimen Simplificado</span>
+            <span class="tcj-item-btn__name">Nuevo RUS</span>
+          </span>
+        </button>
+
+        <button type="button" class="tcj-item-btn" data-calc="r1" role="tab" aria-selected="false">
+          <span class="tcj-item-btn__icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>
+          </span>
+          <span class="tcj-item-btn__body">
+            <span class="tcj-item-btn__tag">Arrendamiento</span>
+            <span class="tcj-item-btn__name">Renta 1era Categoría</span>
+          </span>
+        </button>
+
+        <button type="button" class="tcj-item-btn is-selected" data-calc="r4" role="tab" aria-selected="true">
+          <span class="tcj-item-btn__icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          </span>
+          <span class="tcj-item-btn__body">
+            <span class="tcj-item-btn__tag">Recibos por Honorarios</span>
+            <span class="tcj-item-btn__name">Renta 4ta Categoría</span>
+          </span>
+        </button>
+
+        <button type="button" class="tcj-item-btn" data-calc="igv" role="tab" aria-selected="false">
+          <span class="tcj-item-btn__icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          </span>
+          <span class="tcj-item-btn__body">
+            <span class="tcj-item-btn__tag">Comprobantes 18%</span>
+            <span class="tcj-item-btn__name">Calculadora Inversa IGV</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Escenario Nuevo RUS -->
+      <div id="stage-rus" class="tcj-calc-stage" hidden>
+        <article class="tcj-console">
+          <div class="tcj-console__left">
+            <div class="tcj-console__head">
+              <h2 class="tcj-console__title">Pago Mensual — Nuevo RUS</h2>
+              <span class="tcj-console__pill">Dinámico</span>
+            </div>
+            <label for="rus-in" class="tcj-field-label">Ingresos mensuales (S/)</label>
+            <div class="tcj-field">
+              <span class="tcj-field__prefix">S/</span>
+              <input type="text" id="rus-in" class="tcj-field__input" inputmode="decimal" placeholder="Escribe el monto (ej. 3200 o 6500)" autocomplete="off" />
+              <button type="button" id="rus-clear" class="tcj-field__clear" title="Limpiar">✕</button>
+            </div>
+            <div class="tcj-quick-row">
+              <span class="tcj-quick-label">Prueba rápida:</span>
+              <button type="button" class="tcj-quick-btn" data-rus-sample="2500">S/ 2,500</button>
+              <button type="button" class="tcj-quick-btn" data-rus-sample="5000">S/ 5,000</button>
+              <button type="button" class="tcj-quick-btn" data-rus-sample="6800">S/ 6,800</button>
+              <button type="button" class="tcj-quick-btn" data-rus-sample="8500">S/ 8,500</button>
+            </div>
+            <p class="tcj-console__foot">
+              <strong>De S/ 0 a S/ 5,000:</strong> S/ 20 &nbsp;·&nbsp; <strong>Más de S/ 5,000 hasta S/ 8,000:</strong> S/ 50
+            </p>
+          </div>
+          <div id="rus-panel" class="tcj-console__right" aria-live="polite">
+            <div class="tcj-res-top"><span id="rus-cat" class="tcj-res-badge">Esperando monto</span></div>
+            <strong id="rus-out" class="tcj-res-amount">S/ —</strong>
+            <span id="rus-sub" class="tcj-res-sub">Ingresa tus ingresos del mes para ver tu pago exacto</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Escenario Renta 1era Categoría -->
+      <div id="stage-r1" class="tcj-calc-stage" hidden>
+        <article class="tcj-console">
+          <div class="tcj-console__left">
+            <div class="tcj-console__head">
+              <h2 class="tcj-console__title">Renta de 1era Categoría (Alquileres)</h2>
+              <span class="tcj-console__pill">Tasa 5%</span>
+            </div>
+            <label for="r1-in" class="tcj-field-label">Monto mensual del alquiler (S/)</label>
+            <div class="tcj-field">
+              <span class="tcj-field__prefix">S/</span>
+              <input type="text" id="r1-in" class="tcj-field__input" inputmode="decimal" placeholder="Escribe el alquiler (ej. 1500)" autocomplete="off" />
+              <button type="button" id="r1-clear" class="tcj-field__clear" title="Limpiar">✕</button>
+            </div>
+            <div class="tcj-quick-row">
+              <span class="tcj-quick-label">Prueba rápida:</span>
+              <button type="button" class="tcj-quick-btn" data-r1-sample="1000">S/ 1,000</button>
+              <button type="button" class="tcj-quick-btn" data-r1-sample="1800">S/ 1,800</button>
+              <button type="button" class="tcj-quick-btn" data-r1-sample="2500">S/ 2,500</button>
+            </div>
+            <p class="tcj-console__foot">Cálculo directo del <strong>5%</strong> sobre el alquiler mensual (Formulario Virtual 1683).</p>
+          </div>
+          <div class="tcj-console__right is-cat1" aria-live="polite">
+            <div class="tcj-res-top">
+              <span class="tcj-res-badge">Impuesto a Pagar (5%)</span>
+              <button type="button" id="r1-copy" class="tcj-res-copy">Copiar</button>
+            </div>
+            <strong id="r1-out" class="tcj-res-amount">S/ 0.00</strong>
+            <span id="r1-sub" class="tcj-res-sub">Escribe el monto del alquiler para calcular el 5%</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Escenario Renta 4ta Categoría (Recibos por Honorarios) -->
+      <div id="stage-r4" class="tcj-calc-stage">
+        <article class="tcj-console">
+          <div class="tcj-console__left">
+            <div class="tcj-console__head">
+              <h2 class="tcj-console__title">Renta de Cuarta Categoría (Recibos por Honorarios)</h2>
+              <span class="tcj-console__pill">Retención 8%</span>
+            </div>
+
+            <div class="tcj-r4-group">
+              <label for="r4-in" class="tcj-field-label">Monto del Recibo por Honorarios (S/)</label>
+              <div class="tcj-field">
+                <span class="tcj-field__prefix">S/</span>
+                <input type="text" id="r4-in" class="tcj-field__input" inputmode="decimal" placeholder="0.00" autocomplete="off" />
+                <button type="button" id="r4-clear" class="tcj-field__clear" title="Limpiar">✕</button>
+              </div>
+            </div>
+
+            <div class="tcj-r4-group">
+              <span id="r4-susp-label" class="tcj-field-label">¿Cuentas con Suspensión de Retenciones vigente?</span>
+              <div class="tcj-r4-toggle" role="radiogroup" aria-labelledby="r4-susp-label">
+                <button type="button" class="tcj-r4-toggle__btn" data-r4-susp="si" role="radio" aria-checked="false">Sí</button>
+                <button type="button" class="tcj-r4-toggle__btn is-active" data-r4-susp="no" role="radio" aria-checked="true">No</button>
+              </div>
+              <p class="tcj-r4-help">Si cuentas con tu constancia de suspensión, no habrá retención del 8%.</p>
+            </div>
+          </div>
+
+          <div id="r4-panel" class="tcj-console__right is-cat1" aria-live="polite">
+            <div class="tcj-res-top">
+              <span id="r4-status" class="tcj-res-badge">Sin retención</span>
+              <button type="button" id="r4-copy" class="tcj-res-copy">Copiar neto</button>
+            </div>
+            <div class="tcj-r4-breakdown">
+              <div class="tcj-r4-row">
+                <span class="tcj-r4-row__label">Monto Bruto</span>
+                <span id="r4-gross" class="tcj-r4-row__val">S/ 0.00</span>
+              </div>
+              <div class="tcj-r4-row">
+                <span class="tcj-r4-row__label">Retención (8%)</span>
+                <span id="r4-ret" class="tcj-r4-row__val">S/ 0.00</span>
+              </div>
+            </div>
+            <span class="tcj-r4-net-label">Monto Neto a recibir</span>
+            <strong id="r4-net" class="tcj-res-amount">S/ 0.00</strong>
+          </div>
+        </article>
+      </div>
+
+      <!-- Escenario IGV Inverso -->
+      <div id="stage-igv" class="tcj-calc-stage" hidden>
+        <article class="tcj-console">
+          <div class="tcj-console__left">
+            <div class="tcj-console__head">
+              <h2 class="tcj-console__title">Calculadora Inversa de IGV</h2>
+              <span class="tcj-console__pill">Bidireccional 18%</span>
+            </div>
+            <div class="tcj-igv-pair">
+              <div class="tcj-igv-pair__col">
+                <label for="igv-base" class="tcj-field-label">Base Imponible</label>
+                <div class="tcj-field">
+                  <span class="tcj-field__prefix">S/</span>
+                  <input type="text" id="igv-base" class="tcj-field__input" inputmode="decimal" placeholder="0.00" autocomplete="off" />
+                </div>
+              </div>
+              <div class="tcj-igv-pair__swap" aria-hidden="true">⇄</div>
+              <div class="tcj-igv-pair__col">
+                <label for="igv-total" class="tcj-field-label">Total con IGV</label>
+                <div class="tcj-field">
+                  <span class="tcj-field__prefix">S/</span>
+                  <input type="text" id="igv-total" class="tcj-field__input" inputmode="decimal" placeholder="0.00" autocomplete="off" />
+                  <button type="button" id="igv-clear" class="tcj-field__clear" title="Limpiar">✕</button>
+                </div>
+              </div>
+            </div>
+            <p class="tcj-console__foot">Escribe en <strong>Base Imponible</strong> o en <strong>Total</strong>; el otro campo se calcula al instante.</p>
+          </div>
+          <div class="tcj-console__right is-cat1" aria-live="polite">
+            <div class="tcj-res-top">
+              <span class="tcj-res-badge">IGV Calculado (18%)</span>
+              <button type="button" id="igv-copy" class="tcj-res-copy">Copiar</button>
+            </div>
+            <strong id="igv-out" class="tcj-res-amount">S/ 0.00</strong>
+            <span id="igv-sub" class="tcj-res-sub">Ingresa un importe en cualquiera de las casillas</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Puente discreto hacia Contáctanos -->
+      <p class="tcj-calc-bridge">
+        ¿Tienes dudas con tu resultado o no sabes cómo declararlo?
+        <button type="button" class="tcj-calc-bridge__link" data-scroll-contact data-service="Cálculo de impuestos">Consúltame aquí →</button>
+      </p>
+    </section>
+
+    <!-- =====================================================
+         SECCIÓN 2: GUÍA EMPRESARIAL (3 PESTAÑAS)
+         Test de Régimen + Formas Societarias + Libros Contables
+         ===================================================== -->
+    <section id="tab-guia" class="tcj-view" hidden>
+      <div class="tcj-suite-head">
+        <span class="tcj-eyebrow">Orientación Societaria y Contable</span>
+        <h1 class="tcj-page-title">Guía Empresarial</h1>
+      </div>
+
+      <!-- BARRA LIMPIA DE 3 PESTAÑAS DENTRO DE GUÍA EMPRESARIAL -->
+      <div class="tcj-item-menu" role="tablist" aria-label="Elegir tema empresarial">
+        <button type="button" class="tcj-item-btn is-selected" data-guia="test" role="tab" aria-selected="true">
+          <span class="tcj-item-btn__icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </span>
+          <span class="tcj-item-btn__body">
+            <span class="tcj-item-btn__tag">Diagnóstico SUNAT</span>
+            <span class="tcj-item-btn__name">Test de Régimen</span>
+          </span>
+        </button>
+
+        <button type="button" class="tcj-item-btn" data-guia="empresas" role="tab" aria-selected="false">
+          <span class="tcj-item-btn__icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="8" width="7" height="13" rx="1"/><line x1="6" y1="7" x2="7" y2="7"/><line x1="6" y1="11" x2="7" y2="11"/><line x1="17" y1="12" x2="18" y2="12"/><line x1="17" y1="16" x2="18" y2="16"/></svg>
+          </span>
+          <span class="tcj-item-btn__body">
+            <span class="tcj-item-btn__tag">Tipos de Empresas</span>
+            <span class="tcj-item-btn__name">Formas Societarias</span>
+          </span>
+        </button>
+
+        <button type="button" class="tcj-item-btn" data-guia="libros" role="tab" aria-selected="false">
+          <span class="tcj-item-btn__icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/><line x1="9" y1="11" x2="14" y2="11"/></svg>
+          </span>
+          <span class="tcj-item-btn__body">
+            <span class="tcj-item-btn__tag">Obligaciones SUNAT</span>
+            <span class="tcj-item-btn__name">Libros Contables</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- SUB-ESCENARIO 1 (ACTIVO POR DEFECTO): TEST DE RÉGIMEN EN 3 PASOS -->
+      <div id="guia-stage-test" class="tcj-guia-stage">
+        <article class="tcj-test-console">
+          <div class="tcj-test-steps">
+            <div class="tcj-test-step">
+              <div class="tcj-test-step__head">
+                <span class="tcj-test-step__num">Paso 1</span>
+                <h2 class="tcj-test-step__q">¿Cómo operarás tu negocio?</h2>
+              </div>
+              <div class="tcj-test-opts tcj-test-opts--two" role="radiogroup" aria-label="¿Cómo operarás tu negocio?">
+                <button type="button" class="tcj-test-opt" data-test-q="q1" data-test-val="pn" role="radio" aria-checked="false">
+                  Persona Natural con Negocio (RUC 10)
+                </button>
+                <button type="button" class="tcj-test-opt" data-test-q="q1" data-test-val="pj" role="radio" aria-checked="false">
+                  Persona Jurídica / Empresa (RUC 20: EIRL, SRL, SAC, etc.)
+                </button>
+              </div>
+            </div>
+
+            <div class="tcj-test-step">
+              <div class="tcj-test-step__head">
+                <span class="tcj-test-step__num">Paso 2</span>
+                <h2 class="tcj-test-step__q">¿Cuál es tu proyección de ingresos o compras?</h2>
+              </div>
+              <div class="tcj-test-opts tcj-test-opts--two" role="radiogroup" aria-label="¿Cuál es tu proyección de ingresos o compras?">
+                <button type="button" class="tcj-test-opt" data-test-q="q2" data-test-val="m5k" role="radio" aria-checked="false">
+                  Hasta S/ 5,000 al mes
+                </button>
+                <button type="button" class="tcj-test-opt" data-test-q="q2" data-test-val="m8k" role="radio" aria-checked="false">
+                  De S/ 5,001 a S/ 8,000 al mes (máx. S/ 96,000/año)
+                </button>
+                <button type="button" class="tcj-test-opt" data-test-q="q2" data-test-val="a525k" role="radio" aria-checked="false">
+                  Más de S/ 8,000/mes hasta S/ 525,000 al año
+                </button>
+                <button type="button" class="tcj-test-opt" data-test-q="q2" data-test-val="a1700uit" role="radio" aria-checked="false">
+                  Más de S/ 525,000 hasta 1,700 UIT al año
+                </button>
+                <button type="button" class="tcj-test-opt tcj-test-opt--full" data-test-q="q2" data-test-val="nolimit" role="radio" aria-checked="false">
+                  Más de 1,700 UIT al año (sin límite)
+                </button>
+              </div>
+            </div>
+
+            <div class="tcj-test-step">
+              <div class="tcj-test-step__head">
+                <span class="tcj-test-step__num">Paso 3</span>
+                <h2 class="tcj-test-step__q">¿Emitirás Factura o realizas actividades restringidas (transporte, construcción, servicios profesionales)?</h2>
+              </div>
+              <div class="tcj-test-opts tcj-test-opts--two" role="radiogroup" aria-label="¿Emitirás Factura o realizas actividades restringidas?">
+                <button type="button" class="tcj-test-opt" data-test-q="q3" data-test-val="boleta" role="radio" aria-checked="false">
+                  No, solo Boleta de Venta (comercio u oficio)
+                </button>
+                <button type="button" class="tcj-test-opt" data-test-q="q3" data-test-val="factura" role="radio" aria-checked="false">
+                  Sí, necesito Factura o realizo esas actividades
+                </button>
+              </div>
+
+              <div id="test-excl-wrap" class="tcj-test-subchoice" hidden>
+                <span class="tcj-test-subchoice__label">Precisa tu giro para afinar entre RER y RMT:</span>
+                <div class="tcj-test-subchoice__btns" role="radiogroup" aria-label="Tipo de actividad con factura">
+                  <button type="button" class="tcj-test-subbtn is-active" data-test-excl="no" role="radio" aria-checked="true">
+                    Comercio, industria o servicio general
+                  </button>
+                  <button type="button" class="tcj-test-subbtn" data-test-excl="si" role="radio" aria-checked="false">
+                    Actividad restringida (transporte, construcción, prof.)
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="test-result-box" class="tcj-test-result" aria-live="polite">
+            <div id="test-empty-box" class="tcj-test-empty">
+              <span id="test-progress-badge" class="tcj-test-badge">0 de 3 pasos</span>
+              <h3 class="tcj-test-empty__title">Descubre tu régimen tributario ideal</h3>
+              <p class="tcj-test-empty__desc">Responde las 3 preguntas para ver el régimen SUNAT que corresponde a tu negocio.</p>
+            </div>
+
+            <div id="test-done-box" class="tcj-test-done" hidden>
+              <div class="tcj-test-done__top">
+                <span class="tcj-test-badge tcj-test-badge--ready">Régimen recomendado</span>
+                <button type="button" id="test-reset-btn" class="tcj-test-reset">Reiniciar</button>
+              </div>
+              <strong id="test-reg-name" class="tcj-test-done__title"></strong>
+              <p id="test-reg-desc" class="tcj-test-done__desc"></p>
+              <div class="tcj-test-done__actions">
+                <button type="button" id="test-consult-btn" class="tcj-test-consult">Consultar este régimen</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- SUB-ESCENARIO 2: 5 FORMAS SOCIETARIAS (FICHA EJECUTIVA DINÁMICA) -->
+      <div id="guia-stage-empresas" class="tcj-guia-stage" hidden>
+        <div id="emp-bar" class="tcj-emp-bar" role="tablist" aria-label="Seleccionar tipo de empresa"></div>
+        <div id="emp-stage" aria-live="polite"></div>
+      </div>
+
+      <!-- SUB-ESCENARIO B: LIBROS CONTABLES POR RÉGIMEN -->
+      <div id="guia-stage-libros" class="tcj-guia-stage" hidden>
+        <div id="lib-reg-bar" class="tcj-reg-bar" role="tablist" aria-label="Elegir régimen tributario"></div>
+        <div id="lib-stage" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECCIÓN 3: PREGUNTAS FRECUENTES
+         ===================================================== -->
+    <section id="tab-faq" class="tcj-view" hidden>
+      <div class="tcj-suite-head">
+        <span class="tcj-eyebrow">Consultas Tributarias</span>
+        <h1 class="tcj-page-title">Preguntas Frecuentes (FAQ)</h1>
+      </div>
+      <div class="tcj-search-bar">
+        <input type="search" id="faq-q" class="tcj-search-input" placeholder="Buscar consulta (ej. Nuevo RUS, alquiler, crédito fiscal, cronograma...)" />
+        <div id="faq-cats" class="tcj-chip-group"></div>
+      </div>
+      <div id="faq-list" class="tcj-faq-list"></div>
+    </section>
+
+    <!-- =====================================================
+         SECCIÓN 4: GLOSARIO TRIBUTARIO
+         ===================================================== -->
+    <section id="tab-glosario" class="tcj-view" hidden>
+      <div class="tcj-suite-head">
+        <span class="tcj-eyebrow">Diccionario Ejecutivo</span>
+        <h1 class="tcj-page-title">Glosario Tributario</h1>
+      </div>
+      <div class="tcj-search-bar">
+        <input type="search" id="glos-q" class="tcj-search-input" placeholder="Buscar término o sigla (UIT, RMT, SIRE, IGV, RUC, SPOT...)" />
+        <div id="glos-cats" class="tcj-chip-group"></div>
+      </div>
+      <div id="glos-grid" class="tcj-glos-grid"></div>
+    </section>
+
+    <!-- =====================================================
+         SECCIÓN 5: CRONOGRAMA SUNAT
+         ===================================================== -->
+    <section id="tab-cronograma" class="tcj-view" hidden>
+      <div class="tcj-suite-head">
+        <span class="tcj-eyebrow">Obligaciones Mensuales</span>
+        <h1 class="tcj-page-title">Cronograma de Vencimientos SUNAT</h1>
+        <p class="tcj-page-sub">Selecciona el año, el último dígito de tu RUC y el periodo a declarar.</p>
+      </div>
+
+      <article class="tcj-console">
+        <div class="tcj-cron-controls">
+          <div class="tcj-cron-top">
+            <div class="tcj-cron-group">
+              <span id="cron-year-label" class="tcj-field-label">Año</span>
+              <div class="tcj-cron-year" role="radiogroup" aria-labelledby="cron-year-label">
+                <button type="button" class="tcj-cron-year__btn is-active" data-cron-year="2026" role="radio" aria-checked="true">2026</button>
+                <button type="button" class="tcj-cron-year__btn" data-cron-year="2027" role="radio" aria-checked="false">2027</button>
+              </div>
+            </div>
+
+            <div class="tcj-cron-group">
+              <label for="cron-period" class="tcj-field-label">Periodo tributario</label>
+              <select id="cron-period" class="tcj-cron-select">
+                <option value="enero">Enero</option>
+                <option value="febrero">Febrero</option>
+                <option value="marzo">Marzo</option>
+                <option value="abril">Abril</option>
+                <option value="mayo">Mayo</option>
+                <option value="junio">Junio</option>
+                <option value="julio">Julio</option>
+                <option value="agosto">Agosto</option>
+                <option value="setiembre">Setiembre</option>
+                <option value="octubre">Octubre</option>
+                <option value="noviembre">Noviembre</option>
+                <option value="diciembre" selected>Diciembre</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="tcj-cron-group">
+            <span id="cron-ruc-label" class="tcj-field-label">Último dígito del RUC</span>
+            <div class="tcj-cron-ruc-grid" role="radiogroup" aria-labelledby="cron-ruc-label">
+              <button type="button" class="tcj-cron-ruc-btn is-active" data-cron-ruc="0" role="radio" aria-checked="true">0</button>
+              <button type="button" class="tcj-cron-ruc-btn" data-cron-ruc="1" role="radio" aria-checked="false">1</button>
+              <button type="button" class="tcj-cron-ruc-btn" data-cron-ruc="2" role="radio" aria-checked="false">2</button>
+              <button type="button" class="tcj-cron-ruc-btn" data-cron-ruc="3" role="radio" aria-checked="false">3</button>
+              <button type="button" class="tcj-cron-ruc-btn" data-cron-ruc="4" role="radio" aria-checked="false">4</button>
+              <button type="button" class="tcj-cron-ruc-btn" data-cron-ruc="5" role="radio" aria-checked="false">5</button>
+              <button type="button" class="tcj-cron-ruc-btn" data-cron-ruc="6" role="radio" aria-checked="false">6</button>
+              <button type="button" class="tcj-cron-ruc-btn" data-cron-ruc="7" role="radio" aria-checked="false">7</button>
+              <button type="button" class="tcj-cron-ruc-btn" data-cron-ruc="8" role="radio" aria-checked="false">8</button>
+              <button type="button" class="tcj-cron-ruc-btn" data-cron-ruc="9" role="radio" aria-checked="false">9</button>
+              <button type="button" class="tcj-cron-ruc-btn tcj-cron-ruc-btn--bc" data-cron-ruc="bc" role="radio" aria-checked="false">
+                Buenos Contribuyentes
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="cron-panel" class="tcj-console__right is-cat1" aria-live="polite">
+          <div class="tcj-res-top">
+            <span id="cron-badge" class="tcj-res-badge">Fecha de vencimiento</span>
+            <button type="button" id="cron-copy" class="tcj-res-copy">Copiar fecha</button>
+          </div>
+          <span id="cron-meta" class="tcj-cron-meta">Periodo Diciembre 2026 · RUC terminado en 0</span>
+          <strong id="cron-date" class="tcj-cron-date">18 de enero de 2027</strong>
+          <p id="cron-notice" class="tcj-cron-notice" hidden>
+            El cronograma oficial 2027 será publicado por SUNAT a fines de diciembre.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- =====================================================
+         SECCIÓN 6: SERVICIOS Y CONTACTO
+         ===================================================== -->
+    <section id="tab-servicios" class="tcj-view" hidden>
+      <!-- BLOQUE 1: NUESTROS SERVICIOS -->
+      <div class="tcj-suite-head">
+        <span class="tcj-eyebrow">Nuestros Servicios</span>
+        <h1 class="tcj-page-title">Orientación Tributaria para Emprendedores</h1>
+        <p class="tcj-page-sub">Acompañamiento práctico y preventivo para iniciar y ordenar tu negocio.</p>
+      </div>
+
+      <div class="tcj-serv-grid">
+        <article class="tcj-serv-card">
+          <span class="tcj-serv-icon tcj-serv-icon--teal" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2"/><path d="M15 12h2"/><path d="M7 16h10"/></svg>
+          </span>
+          <h2 class="tcj-serv-title">Inscripción de RUC y Clave SOL</h2>
+          <p class="tcj-serv-desc">
+            Guía paso a paso para sacar tu RUC 10 desde cero y elegir el régimen ideal para tu negocio.
+          </p>
+          <div class="tcj-serv-foot">
+            <button type="button" class="tcj-serv-consult" data-scroll-contact data-service="Inscripción de RUC y Clave SOL">Consultar</button>
+          </div>
+        </article>
+
+        <article class="tcj-serv-card">
+          <span class="tcj-serv-icon tcj-serv-icon--blue" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+          </span>
+          <h2 class="tcj-serv-title">Emisión de Recibos por Honorarios</h2>
+          <p class="tcj-serv-desc">
+            Te acompaño a emitir tu primer recibo electrónico y tramitar tu suspensión de retenciones sin errores.
+          </p>
+          <div class="tcj-serv-foot">
+            <button type="button" class="tcj-serv-consult" data-scroll-contact data-service="Emisión de Recibos por Honorarios">Consultar</button>
+          </div>
+        </article>
+
+        <article class="tcj-serv-card">
+          <span class="tcj-serv-icon tcj-serv-icon--gold" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <h2 class="tcj-serv-title">Comprobantes y Revisión Básica</h2>
+          <p class="tcj-serv-desc">
+            Apoyo para emitir tus primeras boletas o facturas y revisar tu Buzón Electrónico SUNAT para evitar multas.
+          </p>
+          <div class="tcj-serv-foot">
+            <button type="button" class="tcj-serv-consult" data-scroll-contact data-service="Comprobantes y Revisión Básica">Consultar</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- BLOQUE 2: CONTÁCTANOS -->
+      <div id="serv-contact-card" class="tcj-serv-contact" aria-labelledby="serv-contact-heading">
+        <span class="tcj-serv-contact__kicker">Contáctanos</span>
+        <h2 id="serv-contact-heading" class="tcj-serv-contact__title">¿Tienes una consulta puntual sobre tu negocio?</h2>
+        <p class="tcj-serv-contact__sub">Escríbeme directamente por mis redes sociales y coordinamos.</p>
+
+        <div id="serv-topic-wrap" class="tcj-serv-topic-wrap" aria-live="polite" hidden>
+          <span class="tcj-serv-topic">
+            <span class="tcj-serv-topic__dot" aria-hidden="true"></span>
+            <span>Consulta sobre: <strong id="serv-topic-name"></strong></span>
+          </span>
+        </div>
+
+        <div class="tcj-serv-actions">
+          <a
+            href="https://m.me/61596531714778"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="tcj-serv-social tcj-serv-social--fb"
+          >
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.145 2 11.243c0 2.908 1.454 5.503 3.727 7.199V22l3.405-1.869c.91.252 1.873.388 2.868.388 5.523 0 10-4.145 10-9.243S17.523 2 12 2zm1.007 12.435-2.548-2.718-4.97 2.718 5.467-5.804 2.61 2.718 4.908-2.718-5.467 5.804z"/></svg>
+            <span>Mensaje por Facebook</span>
+          </a>
+
+          <a
+            href="https://www.tiktok.com/@tuconta_junior"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="tcj-serv-social tcj-serv-social--tt"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.86.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 3 15.66a6.34 6.34 0 0 0 10.86 4.43c1.25-1.22 1.96-2.9 1.96-4.66V8.76a8.18 8.18 0 0 0 4.77 1.52V6.84c-.34 0-.68-.05-1-.15z"/></svg>
+            <span>Mensaje por TikTok</span>
+          </a>
+        </div>
+
+        <p class="tcj-serv-note">Servicio de orientación educativa y preventiva.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* 1. Navegación superior */
+      const navTabs = document.querySelectorAll('.tcj-nav-tab');
+      const mainViews = {
+        calculadoras: document.getElementById('tab-calculadoras'),
+        cronograma: document.getElementById('tab-cronograma'),
+        guia: document.getElementById('tab-guia'),
+        faq: document.getElementById('tab-faq'),
+        glosario: document.getElementById('tab-glosario'),
+        servicios: document.getElementById('tab-servicios')
+      };
+
+      navTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-tab');
+          navTabs.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          Object.entries(mainViews).forEach(([k, el]) => {
+            el.hidden = k !== key;
+          });
+        });
+      });
+
+      /* 2. Selector de Ítems en Calculadoras Directas */
+      const calcBtns = document.querySelectorAll('[data-calc]');
+      const calcStages = {
+        rus: document.getElementById('stage-rus'),
+        r1: document.getElementById('stage-r1'),
+        r4: document.getElementById('stage-r4'),
+        igv: document.getElementById('stage-igv')
+      };
+
+      calcBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-calc');
+          calcBtns.forEach((b) => {
+            const sel = b === btn;
+            b.classList.toggle('is-selected', sel);
+            b.setAttribute('aria-selected', String(sel));
+          });
+          Object.entries(calcStages).forEach(([k, el]) => { el.hidden = k !== target; });
+        });
+      });
+
+      /* 3. Selector de 3 Pestañas en Guía Empresarial */
+      const guiaBtns = document.querySelectorAll('[data-guia]');
+      const guiaStages = {
+        test: document.getElementById('guia-stage-test'),
+        empresas: document.getElementById('guia-stage-empresas'),
+        libros: document.getElementById('guia-stage-libros')
+      };
+
+      guiaBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-guia');
+          guiaBtns.forEach((b) => {
+            const sel = b === btn;
+            b.classList.toggle('is-selected', sel);
+            b.setAttribute('aria-selected', String(sel));
+          });
+          Object.entries(guiaStages).forEach(([k, el]) => { if (el) el.hidden = k !== target; });
+        });
+      });
+
+      /* Utilidades numéricas */
+      const round2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+      const fmt = (n) => `S/ ${n.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      const parseAmount = (raw) => {
+        const cleaned = String(raw).replace(/[^\d.,-]/g, '').replace(/,/g, '');
+        if (cleaned === '' || cleaned === '.') return null;
+        const num = Number(cleaned);
+        return Number.isFinite(num) ? num : NaN;
+      };
+
+      /* Nuevo RUS */
+      const rusIn = document.getElementById('rus-in');
+      const rusClear = document.getElementById('rus-clear');
+      const rusPanel = document.getElementById('rus-panel');
+      const rusCat = document.getElementById('rus-cat');
+      const rusOut = document.getElementById('rus-out');
+      const rusSub = document.getElementById('rus-sub');
+
+      const updateRus = () => {
+        const raw = rusIn.value.trim();
+        rusPanel.className = 'tcj-console__right';
+        if (raw === '') {
+          rusCat.textContent = 'Esperando monto';
+          rusOut.textContent = 'S/ —';
+          rusSub.textContent = 'Ingresa tus ingresos del mes para ver tu pago exacto';
+          return;
+        }
+        const v = parseAmount(raw);
+        if (v === null || Number.isNaN(v) || v < 0) {
+          rusPanel.classList.add('is-over');
+          rusCat.textContent = 'Monto inválido';
+          rusOut.textContent = '—';
+          rusSub.textContent = 'Ingresa únicamente números iguales o mayores a 0';
+          return;
+        }
+        if (v <= 5000) {
+          rusPanel.classList.add('is-cat1');
+          rusCat.textContent = 'Categoría 1 · Cuota Fija';
+          rusOut.textContent = 'S/ 20.00';
+          rusSub.textContent = `Para ingresos de ${fmt(v)} · Tramo S/ 0 a S/ 5,000`;
+        } else if (v <= 8000) {
+          rusPanel.classList.add('is-cat2');
+          rusCat.textContent = 'Categoría 2 · Cuota Fija';
+          rusOut.textContent = 'S/ 50.00';
+          rusSub.textContent = `Para ingresos de ${fmt(v)} · Tramo > S/ 5,000 a S/ 8,000`;
+        } else {
+          rusPanel.classList.add('is-over');
+          rusCat.textContent = 'Supera tope Nuevo RUS';
+          rusOut.textContent = 'Excede límite';
+          rusSub.textContent = `${fmt(v)} supera los S/ 8,000 · Corresponde RER o RMT`;
+        }
+      };
+
+      ['input', 'keyup', 'change'].forEach((ev) => rusIn.addEventListener(ev, updateRus));
+      rusClear.addEventListener('click', () => { rusIn.value = ''; updateRus(); rusIn.focus(); });
+      document.querySelectorAll('[data-rus-sample]').forEach((b) =>
+        b.addEventListener('click', () => { rusIn.value = b.getAttribute('data-rus-sample'); updateRus(); })
+      );
+
+      /* Renta 1era Categoría */
+      const r1In = document.getElementById('r1-in');
+      const r1Clear = document.getElementById('r1-clear');
+      const r1Copy = document.getElementById('r1-copy');
+      const r1Out = document.getElementById('r1-out');
+      const r1Sub = document.getElementById('r1-sub');
+      let r1Tax = 0;
+
+      const updateR1 = () => {
+        const raw = r1In.value.trim();
+        if (raw === '') { r1Tax = 0; r1Out.textContent = 'S/ 0.00'; r1Sub.textContent = 'Escribe el monto del alquiler para calcular el 5%'; return; }
+        const v = parseAmount(raw);
+        if (v === null || Number.isNaN(v) || v < 0) { r1Tax = 0; r1Out.textContent = '—'; r1Sub.textContent = 'Ingresa un monto válido igual o mayor a 0'; return; }
+        r1Tax = Math.round(Number((v * 0.05).toFixed(2)));
+        r1Out.textContent = fmt(r1Tax);
+        r1Sub.textContent = `Alquiler ${fmt(v)} · Neto propietario (95%): ${fmt(round2(v - r1Tax))}`;
+      };
+
+      ['input', 'keyup', 'change'].forEach((ev) => r1In.addEventListener(ev, updateR1));
+      r1Clear.addEventListener('click', () => { r1In.value = ''; updateR1(); r1In.focus(); });
+      document.querySelectorAll('[data-r1-sample]').forEach((b) =>
+        b.addEventListener('click', () => { r1In.value = b.getAttribute('data-r1-sample'); updateR1(); })
+      );
+      r1Copy.addEventListener('click', async () => {
+        const orig = r1Copy.textContent;
+        try { await navigator.clipboard.writeText(r1Tax.toFixed(2)); r1Copy.textContent = '¡Copiado!'; } catch { r1Copy.textContent = r1Tax.toFixed(2); }
+        setTimeout(() => { r1Copy.textContent = orig; }, 1200);
+      });
+
+      /* Renta 4ta Categoría (Recibos por Honorarios) */
+      const r4In = document.getElementById('r4-in');
+      const r4Clear = document.getElementById('r4-clear');
+      const r4Copy = document.getElementById('r4-copy');
+      const r4Panel = document.getElementById('r4-panel');
+      const r4Status = document.getElementById('r4-status');
+      const r4Gross = document.getElementById('r4-gross');
+      const r4Ret = document.getElementById('r4-ret');
+      const r4Net = document.getElementById('r4-net');
+      const r4Toggles = document.querySelectorAll('[data-r4-susp]');
+      let r4Suspension = false;
+      let r4NetValue = 0;
+
+      const updateR4 = () => {
+        const raw = r4In.value.trim();
+        r4Panel.className = 'tcj-console__right';
+        if (raw === '') {
+          r4NetValue = 0;
+          r4Panel.classList.add('is-cat1');
+          r4Status.textContent = r4Suspension ? 'Suspensión vigente' : 'Sin retención';
+          r4Gross.textContent = 'S/ 0.00'; r4Ret.textContent = 'S/ 0.00'; r4Net.textContent = 'S/ 0.00';
+          return;
+        }
+        const v = parseAmount(raw);
+        if (v === null || Number.isNaN(v) || v < 0) {
+          r4NetValue = 0;
+          r4Panel.classList.add('is-over');
+          r4Status.textContent = 'Monto inválido';
+          r4Gross.textContent = '—'; r4Ret.textContent = '—'; r4Net.textContent = '—';
+          return;
+        }
+        const gross = round2(v);
+        let ret = 0;
+        if (r4Suspension) {
+          r4Panel.classList.add('is-cat1');
+          r4Status.textContent = 'Suspensión vigente · 0%';
+        } else if (gross > 1500) {
+          ret = round2(gross * 0.08);
+          r4Panel.classList.add('is-cat2');
+          r4Status.textContent = 'Afecto a retención · 8%';
+        } else {
+          r4Panel.classList.add('is-cat1');
+          r4Status.textContent = 'Sin retención · ≤ S/ 1,500';
+        }
+        r4NetValue = round2(gross - ret);
+        r4Gross.textContent = fmt(gross);
+        r4Ret.textContent = fmt(ret);
+        r4Net.textContent = fmt(r4NetValue);
+      };
+
+      ['input', 'keyup', 'change'].forEach((ev) => r4In.addEventListener(ev, updateR4));
+      r4Toggles.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          r4Suspension = btn.getAttribute('data-r4-susp') === 'si';
+          r4Toggles.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-checked', String(active));
+          });
+          updateR4();
+        });
+      });
+      r4Clear.addEventListener('click', () => { r4In.value = ''; updateR4(); r4In.focus(); });
+      r4Copy.addEventListener('click', async () => {
+        const orig = r4Copy.textContent;
+        try { await navigator.clipboard.writeText(r4NetValue.toFixed(2)); r4Copy.textContent = '¡Copiado!'; } catch { r4Copy.textContent = r4NetValue.toFixed(2); }
+        setTimeout(() => { r4Copy.textContent = orig; }, 1200);
+      });
+
+      /* IGV Inverso */
+      const igvBase = document.getElementById('igv-base');
+      const igvTotal = document.getElementById('igv-total');
+      const igvClear = document.getElementById('igv-clear');
+      const igvCopy = document.getElementById('igv-copy');
+      const igvOut = document.getElementById('igv-out');
+      const igvSub = document.getElementById('igv-sub');
+      let igvTax = 0;
+
+      igvBase.addEventListener('input', () => {
+        const raw = igvBase.value.trim();
+        if (raw === '') { igvTotal.value = ''; igvTax = 0; igvOut.textContent = 'S/ 0.00'; igvSub.textContent = 'Ingresa un importe en cualquiera de las casillas'; return; }
+        const b = parseAmount(raw);
+        if (b === null || Number.isNaN(b) || b < 0) { igvTotal.value = ''; igvOut.textContent = '—'; return; }
+        const cb = round2(b), t = round2(cb * 0.18), tot = round2(cb + t);
+        igvTax = t; igvTotal.value = tot.toFixed(2); igvOut.textContent = fmt(t);
+        igvSub.textContent = `Directo desde Base ${fmt(cb)} → Total ${fmt(tot)}`;
+      });
+
+      igvTotal.addEventListener('input', () => {
+        const raw = igvTotal.value.trim();
+        if (raw === '') { igvBase.value = ''; igvTax = 0; igvOut.textContent = 'S/ 0.00'; igvSub.textContent = 'Ingresa un importe en cualquiera de las casillas'; return; }
+        const tot = parseAmount(raw);
+        if (tot === null || Number.isNaN(tot) || tot < 0) { igvBase.value = ''; igvOut.textContent = '—'; return; }
+        const ct = round2(tot), b = round2(ct / 1.18), t = round2(ct - b);
+        igvTax = t; igvBase.value = b.toFixed(2); igvOut.textContent = fmt(t);
+        igvSub.textContent = `Inverso desde Total ${fmt(ct)} → Base ${fmt(b)}`;
+      });
+
+      igvClear.addEventListener('click', () => {
+        igvBase.value = ''; igvTotal.value = ''; igvTax = 0; igvOut.textContent = 'S/ 0.00';
+        igvSub.textContent = 'Ingresa un importe en cualquiera de las casillas'; igvBase.focus();
+      });
+      igvCopy.addEventListener('click', async () => {
+        const orig = igvCopy.textContent;
+        try { await navigator.clipboard.writeText(igvTax.toFixed(2)); igvCopy.textContent = '¡Copiado!'; } catch { igvCopy.textContent = igvTax.toFixed(2); }
+        setTimeout(() => { igvCopy.textContent = orig; }, 1200);
+      });
+
+      /* =========================================================
+         GUÍA EMPRESARIAL: 5 FORMAS SOCIETARIAS + LIBROS CONTABLES
+         ========================================================= */
+      const COMPANIES = [
+        {
+          id: 'eirl',
+          sigla: 'E.I.R.L.',
+          shortSocios: '1 accionista',
+          title: 'Empresa Individual de Responsabilidad Limitada (E.I.R.L.)',
+          subTitle: 'Características de la E.I.R.L.',
+          badge: 'Solo 1 Accionista',
+          intro: '',
+          traits: [
+            'Solo **un accionista**.',
+            'No cuenta con una Junta General de Socios, Gerente o Directorio.',
+            '**El Capital Social de la empresa no se convierte en acciones.**',
+            'Utilizado en micro o pequeñas empresas.'
+          ],
+          legalName:
+            'Es necesario que en el nombre de la empresa aparezca “Empresa Individual de Responsabilidad Limitada” o las siglas “E.I.R.L.”'
+        },
+        {
+          id: 'srl',
+          sigla: 'S.R.L.',
+          shortSocios: '2 a 20 accionistas',
+          title: 'Sociedad Comercial de Responsabilidad Limitada (S.R.L.)',
+          subTitle: 'Características de una S.R.L.:',
+          badge: '2 a 20 Accionistas',
+          intro:
+            'Una empresa constituida como una Sociedad de Responsabilidad Limitada es similar a la constituida como S.A.C., sin embargo, su estructura y manejo difiere. Las S.R.L. **tienden a ser empresas familiares**, en las cuales **los aportes de los socios** (capital social), **se reparten en partes iguales, acumulables e indivisibles**, no pueden denominarse acciones. Asimismo, los socios de las S.R.L. tienen una responsabilidad limitada, es decir, **no responden a las obligaciones de la empresa con su capital propio.**',
+          traits: [
+            'Tienen un **mínimo de 2 accionistas y un máximo de 20**.',
+            'Está constituida por una **Junta General de Socios** y el **Gerente General**.',
+            'El **Capital Social** de la empresa **no se convierte en acciones**.',
+            'Utilizado en empresas familiares.',
+            'El Capital Social debe estar pagado en al menos 25% de cada participación y depositado en las cuentas bancarias a nombre de la sociedad.',
+            'Es la sociedad más económica para inscribir en la SUNARP.'
+          ],
+          legalName:
+            'Es necesario que en el nombre de la empresa aparezca “Sociedad Comercial de Responsabilidad Limitada” o las siglas “S.R.L.”'
+        },
+        {
+          id: 'sac',
+          sigla: 'S.A.C.',
+          shortSocios: '2 a 20 accionistas',
+          title: 'Sociedad Anónima Cerrada (S.A.C.)',
+          subTitle: 'Características de la S.A.C.:',
+          badge: '2 a 20 Accionistas',
+          intro: '',
+          traits: [
+            'Tiene un **mínimo de 2 accionistas y un máximo de 20**.',
+            'Está constituida por la **Junta General de Accionistas, Gerencia** y el **Directorio** (opcional).',
+            'No puede vender sus acciones en la BVL.',
+            'Las **acciones tienen un derecho de adquisición preferente**, se tiene que ofertar primero a los accionistas de la empresa antes de realizar una venta a externos.',
+            'Muy utilizada en pequeñas y medianas empresas.',
+            'Permite un **mayor control sobre las decisiones de la empresa**.'
+          ],
+          legalName:
+            'Es necesario que en el nombre de la empresa aparezca “Sociedad Anónima Cerrada” o las siglas “S.A.C.”'
+        },
+        {
+          id: 'sa',
+          sigla: 'S.A.',
+          shortSocios: 'Mín. 2 · Sin máximo',
+          title: 'Sociedad Anónima (S.A.)',
+          subTitle: 'Características de la S.A.:',
+          badge: 'Mín. 2 · Sin Máximo',
+          intro: '',
+          traits: [
+            'Tienen un **mínimo de 2 accionistas y no tiene un máximo**.',
+            'Se debe establecer una **Junta General de Accionistas, Gerencia General** y un **Directorio**.',
+            'El Directorio y la Gerencia trabajan en conjunto para administrar la empresa.',
+            'Puede **cotizar en la BVL**.',
+            'Es **regulada por la Superintendencia del Mercado de Valores** (SMV).',
+            'Gran **rigidez de gobernanza** por la necesidad en la transparencia y claridad de sus Estados Financieros.'
+          ],
+          legalName:
+            'Es necesario que en el nombre de la empresa aparezca “Sociedad Anónima” o las siglas “S.A.”'
+        },
+        {
+          id: 'saa',
+          sigla: 'S.A.A.',
+          shortSocios: 'Mín. 750 accionistas',
+          title: 'Sociedad Anónima Abierta (S.A.A.)',
+          subTitle: 'Características de la S.A.A.:',
+          badge: 'Mín. 750 Accionistas',
+          intro: '',
+          traits: [
+            'Tienen un **mínimo de 750 accionistas**.',
+            'Se debe establecer una **Junta General de Accionistas, Gerencia General** y un **Directorio**.',
+            'Se obtiene financiamiento a través de la **venta de acciones en la Bolsa de Valores Lima (BVL) y la emisión de bonos**.',
+            'Es regulada por la Superintendencia del Mercado de Valores (SMV).',
+            'Gran importancia en la transparencia de sus Estados Financieros.',
+            'Más del 35% del capital pertenece a 175 accionistas o más.'
+          ],
+          legalName:
+            'Es necesario que en el nombre de la empresa aparezca “Sociedad Anónima Abierta” o las siglas “S.A.A.”'
+        }
+      ];
+
+      const REGIMES = [
+        {
+          id: 'nrus', sigla: 'NRUS', short: 'Nuevo RUS',
+          full: 'Nuevo Régimen Único Simplificado (NRUS)',
+          sub: 'Pequeños negocios con ingresos o compras mensuales hasta S/ 8,000',
+          badge: 'Cero Libros Contables',
+          tiers: [
+            { tag: 'Categorías 1 y 2', limit: 'Hasta S/ 8,000 mensuales', note: 'No hay obligación de llevar libros ni registros contables. Solo debes conservar en orden cronológico los comprobantes de pago emitidos y aquellos que sustenten las adquisiciones realizadas.' }
+          ]
+        },
+        {
+          id: 'rer', sigla: 'RER', short: 'Régimen Especial',
+          full: 'Régimen Especial de Renta (RER)',
+          sub: 'Comercio, industria o servicios hasta S/ 525,000 anuales',
+          badge: '2 Registros Obligatorios',
+          tiers: [
+            { tag: 'Tramo Único RER', limit: 'Ingresos o compras anuales hasta S/ 525,000', books: ['Registro de Ventas', 'Registro de Compras'] }
+          ]
+        },
+        {
+          id: 'rmt', sigla: 'RMT', short: 'Régimen MYPE',
+          full: 'Régimen MYPE Tributario (RMT)',
+          sub: 'Libros según nivel de ingresos anuales (Artículo 11 del D.L. N° 1269)',
+          badge: '3 Tramos según UIT',
+          tiers: [
+            { tag: 'Tramo 1', limit: 'Ingresos Netos hasta 300 UIT', books: ['Registro de Ventas', 'Registro de Compras', 'Libro Diario de Formato Simplificado'] },
+            { tag: 'Tramo 2', limit: 'Desde 300 UIT hasta 500 UIT de Ingresos Brutos', books: ['Registro de Ventas', 'Registro de Compras', 'Libro Diario', 'Libro Mayor'] },
+            { tag: 'Tramo 3', limit: 'Ingresos Brutos mayores a 500 UIT y que no superen 1,700 UIT', books: ['Registro de Ventas', 'Registro de Compras', 'Libro Diario', 'Libro Mayor', 'Libro de Inventarios y Balances'] }
+          ]
+        },
+        {
+          id: 'rg', sigla: 'RG', short: 'Régimen General',
+          full: 'Régimen General de Renta (RG)',
+          sub: 'Libros obligatorios según el volumen de ingresos brutos anuales',
+          badge: 'Hasta Contabilidad Completa',
+          tiers: [
+            { tag: 'Tramo 1', limit: 'Ingresos Brutos hasta 300 UIT', books: ['Registro de Ventas', 'Registro de Compras', 'Libro Diario de Formato Simplificado'] },
+            { tag: 'Tramo 2', limit: 'Ingresos Brutos desde 300 UIT hasta 500 UIT', books: ['Registro de Ventas', 'Registro de Compras', 'Libro Diario', 'Libro Mayor'] },
+            { tag: 'Tramo 3', limit: 'Ingresos Brutos mayores a 500 UIT y que no superen 1,700 UIT', books: ['Registro de Ventas', 'Registro de Compras', 'Libro Diario', 'Libro Mayor', 'Libro de Inventarios y Balances'] },
+            { tag: 'Contabilidad Completa', limit: 'Ingresos Brutos anuales mayores a 1,700 UIT', books: ['Registro de Ventas', 'Registro de Compras', 'Libro Diario', 'Libro Mayor', 'Libro de Inventarios y Balances', 'Libro Caja y Bancos'] }
+          ]
+        }
+      ];
+
+      let activeCompanyIdx = 0;
+      let activeRegime = 'rmt';
+      const empBar = document.getElementById('emp-bar');
+      const empStage = document.getElementById('emp-stage');
+      const libRegBar = document.getElementById('lib-reg-bar');
+      const libStage = document.getElementById('lib-stage');
+
+      const appendFormattedText = (container, text) => {
+        text.split(/(\*\*.*?\*\*)/g).forEach((part) => {
+          if (!part) return;
+          if (part.startsWith('**') && part.endsWith('**')) {
+            const strong = document.createElement('strong');
+            strong.textContent = part.slice(2, -2);
+            container.appendChild(strong);
+          } else {
+            container.appendChild(document.createTextNode(part));
+          }
+        });
+      };
+
+      const renderEmpBar = () => {
+        empBar.textContent = '';
+        COMPANIES.forEach((c, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `tcj-emp-btn${activeCompanyIdx === idx ? ' is-active' : ''}`;
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', String(activeCompanyIdx === idx));
+
+          const st = document.createElement('strong');
+          st.textContent = c.sigla;
+          const sp = document.createElement('span');
+          sp.textContent = c.shortSocios;
+          btn.append(st, sp);
+
+          btn.addEventListener('click', () => {
+            activeCompanyIdx = idx;
+            renderEmpBar();
+            renderEmpDossier();
+          });
+          empBar.appendChild(btn);
+        });
+      };
+
+      const renderEmpDossier = () => {
+        empStage.textContent = '';
+        const comp = COMPANIES[activeCompanyIdx];
+        if (!comp) return;
+
+        const dossier = document.createElement('article');
+        dossier.className = 'tcj-emp-dossier';
+
+        const banner = document.createElement('header');
+        banner.className = 'tcj-emp-banner';
+
+        const left = document.createElement('div');
+        const kicker = document.createElement('span');
+        kicker.className = 'tcj-emp-banner__kicker';
+        kicker.textContent = `Forma Societaria · ${activeCompanyIdx + 1} de ${COMPANIES.length}`;
+        const title = document.createElement('h2');
+        title.className = 'tcj-emp-banner__title';
+        title.textContent = comp.title;
+        left.append(kicker, title);
+
+        const badge = document.createElement('span');
+        badge.className = 'tcj-emp-banner__badge';
+        badge.textContent = comp.badge;
+        banner.append(left, badge);
+        dossier.appendChild(banner);
+
+        if (comp.intro) {
+          const overview = document.createElement('div');
+          overview.className = 'tcj-emp-overview';
+          const p = document.createElement('p');
+          appendFormattedText(p, comp.intro);
+          overview.appendChild(p);
+          dossier.appendChild(overview);
+        }
+
+        const subbar = document.createElement('div');
+        subbar.className = 'tcj-emp-subbar';
+        const subTitle = document.createElement('span');
+        subTitle.className = 'tcj-emp-subbar__title';
+        subTitle.textContent = comp.subTitle;
+
+        const navArrows = document.createElement('div');
+        navArrows.className = 'tcj-emp-nav-arrows';
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'tcj-emp-arrow';
+        prevBtn.textContent = '← Anterior';
+        prevBtn.addEventListener('click', () => {
+          activeCompanyIdx = (activeCompanyIdx - 1 + COMPANIES.length) % COMPANIES.length;
+          renderEmpBar();
+          renderEmpDossier();
+        });
+
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'tcj-emp-arrow';
+        nextBtn.textContent = 'Siguiente →';
+        nextBtn.addEventListener('click', () => {
+          activeCompanyIdx = (activeCompanyIdx + 1) % COMPANIES.length;
+          renderEmpBar();
+          renderEmpDossier();
+        });
+
+        navArrows.append(prevBtn, nextBtn);
+        subbar.append(subTitle, navArrows);
+        dossier.appendChild(subbar);
+
+        const ul = document.createElement('ul');
+        ul.className = 'tcj-emp-traits';
+
+        comp.traits.forEach((trait, i) => {
+          const li = document.createElement('li');
+          li.className = 'tcj-emp-trait';
+          const dot = document.createElement('span');
+          dot.className = 'tcj-emp-trait__dot';
+          dot.textContent = String(i + 1).padStart(2, '0');
+          const txt = document.createElement('span');
+          appendFormattedText(txt, trait);
+          li.append(dot, txt);
+          ul.appendChild(li);
+        });
+
+        if (comp.legalName) {
+          const legalLi = document.createElement('li');
+          legalLi.className = 'tcj-emp-trait tcj-emp-trait--legal';
+          const dot = document.createElement('span');
+          dot.className = 'tcj-emp-trait__dot';
+          dot.textContent = 'Denominación';
+          const txt = document.createElement('span');
+          appendFormattedText(txt, comp.legalName);
+          legalLi.append(dot, txt);
+          ul.appendChild(legalLi);
+        }
+
+        dossier.appendChild(ul);
+        empStage.appendChild(dossier);
+      };
+
+      const renderLibRegBar = () => {
+        libRegBar.textContent = '';
+        REGIMES.forEach((r) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `tcj-reg-btn${activeRegime === r.id ? ' is-active' : ''}`;
+          const st = document.createElement('strong'); st.textContent = r.sigla;
+          const sp = document.createElement('span'); sp.textContent = r.short;
+          b.append(st, sp);
+          b.addEventListener('click', () => { activeRegime = r.id; renderLibRegBar(); renderLibStage(); });
+          libRegBar.appendChild(b);
+        });
+      };
+
+      const renderLibStage = () => {
+        libStage.textContent = '';
+        const reg = REGIMES.find((r) => r.id === activeRegime);
+        if (!reg) return;
+
+        const card = document.createElement('article');
+        card.className = 'tcj-lib-card';
+
+        const banner = document.createElement('div');
+        banner.className = 'tcj-lib-banner';
+        const left = document.createElement('div');
+        const h2 = document.createElement('h2'); h2.textContent = reg.full;
+        const p = document.createElement('p'); p.textContent = reg.sub;
+        left.append(h2, p);
+        const badge = document.createElement('span'); badge.className = 'tcj-lib-badge'; badge.textContent = reg.badge;
+        banner.append(left, badge);
+        const colsHead = document.createElement('div');
+        colsHead.className = 'tcj-lib-cols-head';
+        const hL = document.createElement('span'); hL.textContent = 'Tramo / Límite de Ingresos';
+        const hR = document.createElement('span'); hR.textContent = 'Libros y Registros Obligatorios';
+        colsHead.append(hL, hR);
+
+        card.append(banner, colsHead);
+
+        reg.tiers.forEach((t) => {
+          const row = document.createElement('div');
+          row.className = 'tcj-lib-row';
+
+          const colL = document.createElement('div');
+          colL.className = 'tcj-lib-col-left';
+          const tag = document.createElement('span'); tag.className = 'tcj-lib-tag'; tag.textContent = t.tag;
+          const lim = document.createElement('h3'); lim.className = 'tcj-lib-limit'; lim.textContent = t.limit;
+          colL.append(tag, lim);
+
+          const colR = document.createElement('div');
+          colR.className = 'tcj-lib-col-right';
+          if (t.note) {
+            const note = document.createElement('p'); note.className = 'tcj-lib-note'; note.textContent = t.note;
+            colR.appendChild(note);
+          } else {
+            const ul = document.createElement('ul'); ul.className = 'tcj-lib-books';
+            t.books.forEach((bk) => {
+              const li = document.createElement('li'); li.className = 'tcj-lib-book'; li.textContent = bk;
+              ul.appendChild(li);
+            });
+            colR.appendChild(ul);
+          }
+
+          row.append(colL, colR);
+          card.appendChild(row);
+        });
+
+        libStage.appendChild(card);
+      };
+
+      renderEmpBar();
+      renderEmpDossier();
+      renderLibRegBar();
+      renderLibStage();
+
+      /* FAQ y Glosario */
+      const FAQS = [
+        { cat: 'Nuevo RUS', q: '¿Cuánto se paga mensualmente en el Nuevo RUS?', a: 'De S/ 0 hasta S/ 5,000 corresponde la Categoría 1 (S/ 20). Más de S/ 5,000 hasta S/ 8,000 corresponde la Categoría 2 (S/ 50).' },
+        { cat: 'Sociedades', q: '¿Cuál es la diferencia principal entre E.I.R.L. y S.A.C.?', a: 'La E.I.R.L. tiene un único titular (1 sola persona natural), mientras que la S.A.C. requiere de 2 a 20 accionistas.' },
+        { cat: 'Libros Contables', q: '¿En el Nuevo RUS debo llevar Registro de Ventas o Compras?', a: 'No. En el NRUS no estás obligado a llevar libros contables; únicamente debes archivar tus comprobantes en orden cronológico.' },
+        { cat: '1era Categoría', q: '¿Cómo se calcula el impuesto por alquilar un inmueble?', a: 'Se aplica el 5% directo sobre el monto mensual pactado del alquiler mediante el Formulario Virtual 1683.' },
+        { cat: 'IGV', q: '¿Cómo extraigo la Base Imponible de un precio Total con IGV?', a: 'Divide el importe Total entre 1.18 para obtener la Base Imponible; la diferencia corresponde al IGV (18%).' }
+      ];
+      let faqCat = 'Todas', faqQuery = '';
+      const faqList = document.getElementById('faq-list');
+      const faqCats = document.getElementById('faq-cats');
+      const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+      const renderFaqCats = () => {
+        faqCats.textContent = '';
+        ['Todas', ...new Set(FAQS.map((f) => f.cat))].forEach((c) => {
+          const b = document.createElement('button'); b.type = 'button';
+          b.className = `tcj-chip${faqCat === c ? ' is-active' : ''}`; b.textContent = c;
+          b.addEventListener('click', () => { faqCat = c; renderFaqCats(); renderFaqs(); });
+          faqCats.appendChild(b);
+        });
+      };
+
+      const renderFaqs = () => {
+        faqList.textContent = '';
+        const q = norm(faqQuery);
+        FAQS.filter((f) => (faqCat === 'Todas' || f.cat === faqCat) && (!q || norm(`${f.q} ${f.a}`).includes(q))).forEach((f, idx) => {
+          const item = document.createElement('article'); item.className = `tcj-faq-item${idx === 0 ? ' is-open' : ''}`;
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'tcj-faq-btn';
+          const left = document.createElement('div');
+          const catEl = document.createElement('span'); catEl.className = 'tcj-faq-cat'; catEl.textContent = f.cat;
+          const qEl = document.createElement('span'); qEl.className = 'tcj-faq-q'; qEl.textContent = f.q;
+          left.append(catEl, qEl);
+          const ic = document.createElement('span'); ic.className = 'tcj-faq-icon'; ic.textContent = '+';
+          btn.append(left, ic);
+          const body = document.createElement('div'); body.className = 'tcj-faq-body'; body.textContent = f.a;
+          btn.addEventListener('click', () => item.classList.toggle('is-open'));
+          item.append(btn, body);
+          faqList.appendChild(item);
+        });
+      };
+      document.getElementById('faq-q').addEventListener('input', (e) => { faqQuery = e.target.value; renderFaqs(); });
+      renderFaqCats(); renderFaqs();
+
+      const TERMS = [
+        { s: 'UIT', t: 'Unidad Impositiva Tributaria', c: 'Referencia', d: 'Valor oficial fijado cada año por el MEF para calcular topes tributarios, tramos de libros y sanciones.' },
+        { s: 'RMT', t: 'Régimen MYPE Tributario', c: 'Regímenes', d: 'Régimen para micro y pequeñas empresas hasta 1,700 UIT anuales (D.L. N° 1269).' },
+        { s: 'SIRE', t: 'Sistema Integrado de Registros Electrónicos', c: 'SUNAT', d: 'Plataforma donde SUNAT propone automáticamente el Registro de Ventas e Ingresos y el Registro de Compras.' },
+        { s: 'E.I.R.L.', t: 'Empresa Individual de Responsabilidad Limitada', c: 'Sociedades', d: 'Persona jurídica constituida por una sola voluntad (1 dueño) con patrimonio propio distinto al titular.' },
+        { s: 'S.A.C.', t: 'Sociedad Anónima Cerrada', c: 'Sociedades', d: 'Sociedad de capitales de 2 a 20 accionistas muy usada por empresas familiares y pymes en el Perú.' },
+        { s: 'IGV', t: 'Impuesto General a las Ventas', c: 'Impuestos', d: 'Impuesto indirecto del 18% aplicable a ventas de bienes y servicios en el país.' },
+        { s: 'RUC', t: 'Registro Único de Contribuyentes', c: 'Referencia', d: 'Identificador tributario de 11 dígitos asignado por la SUNAT.' },
+        { s: 'SPOT', t: 'Sistema de Detracciones', c: 'SUNAT', d: 'Descuento porcentual depositado en el Banco de la Nación exclusivo para el pago de tributos.' }
+      ];
+      let glosCat = 'Todas', glosQuery = '';
+      const glosGrid = document.getElementById('glos-grid');
+      const glosCats = document.getElementById('glos-cats');
+
+      const renderGlosCats = () => {
+        glosCats.textContent = '';
+        ['Todas', ...new Set(TERMS.map((t) => t.c))].forEach((c) => {
+          const b = document.createElement('button'); b.type = 'button';
+          b.className = `tcj-chip${glosCat === c ? ' is-active' : ''}`; b.textContent = c;
+          b.addEventListener('click', () => { glosCat = c; renderGlosCats(); renderGlos(); });
+          glosCats.appendChild(b);
+        });
+      };
+
+      const renderGlos = () => {
+        glosGrid.textContent = '';
+        const q = norm(glosQuery);
+        TERMS.filter((t) => (glosCat === 'Todas' || t.c === glosCat) && (!q || norm(`${t.s} ${t.t} ${t.d}`).includes(q))).forEach((t) => {
+          const card = document.createElement('article'); card.className = 'tcj-glos-card';
+          const top = document.createElement('div'); top.className = 'tcj-glos-top';
+          const s = document.createElement('span'); s.className = 'tcj-glos-sigla'; s.textContent = t.s;
+          const c = document.createElement('span'); c.className = 'tcj-glos-tag'; c.textContent = t.c;
+          top.append(s, c);
+          const title = document.createElement('h3'); title.className = 'tcj-glos-title'; title.textContent = t.t;
+          const def = document.createElement('p'); def.className = 'tcj-glos-def'; def.textContent = t.d;
+          card.append(top, title, def);
+          glosGrid.appendChild(card);
+        });
+      };
+      document.getElementById('glos-q').addEventListener('input', (e) => { glosQuery = e.target.value; renderGlos(); });
+      renderGlosCats(); renderGlos();
+
+      /* =========================================================
+         CRONOGRAMA SUNAT (ESTRUCTURA SEPARADA POR AÑO)
+         ========================================================= */
+      const CRONOGRAMA_POR_ANIO = {
+        '2026': {
+          enero: { '0': '16 de febrero de 2026', '1': '17 de febrero de 2026', '2': '18 de febrero de 2026', '3': '18 de febrero de 2026', '4': '19 de febrero de 2026', '5': '19 de febrero de 2026', '6': '20 de febrero de 2026', '7': '20 de febrero de 2026', '8': '23 de febrero de 2026', '9': '23 de febrero de 2026', bc: '24 de febrero de 2026' },
+          febrero: { '0': '16 de marzo de 2026', '1': '17 de marzo de 2026', '2': '18 de marzo de 2026', '3': '18 de marzo de 2026', '4': '19 de marzo de 2026', '5': '19 de marzo de 2026', '6': '20 de marzo de 2026', '7': '20 de marzo de 2026', '8': '23 de marzo de 2026', '9': '23 de marzo de 2026', bc: '24 de marzo de 2026' },
+          marzo: { '0': '17 de abril de 2026', '1': '20 de abril de 2026', '2': '21 de abril de 2026', '3': '21 de abril de 2026', '4': '22 de abril de 2026', '5': '22 de abril de 2026', '6': '23 de abril de 2026', '7': '23 de abril de 2026', '8': '24 de abril de 2026', '9': '24 de abril de 2026', bc: '27 de abril de 2026' },
+          abril: { '0': '18 de mayo de 2026', '1': '19 de mayo de 2026', '2': '20 de mayo de 2026', '3': '20 de mayo de 2026', '4': '21 de mayo de 2026', '5': '21 de mayo de 2026', '6': '22 de mayo de 2026', '7': '22 de mayo de 2026', '8': '25 de mayo de 2026', '9': '25 de mayo de 2026', bc: '26 de mayo de 2026' },
+          mayo: { '0': '15 de junio de 2026', '1': '16 de junio de 2026', '2': '17 de junio de 2026', '3': '17 de junio de 2026', '4': '18 de junio de 2026', '5': '18 de junio de 2026', '6': '19 de junio de 2026', '7': '19 de junio de 2026', '8': '22 de junio de 2026', '9': '22 de junio de 2026', bc: '23 de junio de 2026' },
+          junio: { '0': '15 de julio de 2026', '1': '16 de julio de 2026', '2': '17 de julio de 2026', '3': '17 de julio de 2026', '4': '20 de julio de 2026', '5': '20 de julio de 2026', '6': '21 de julio de 2026', '7': '21 de julio de 2026', '8': '22 de julio de 2026', '9': '22 de julio de 2026', bc: '24 de julio de 2026' },
+          julio: { '0': '18 de agosto de 2026', '1': '19 de agosto de 2026', '2': '20 de agosto de 2026', '3': '20 de agosto de 2026', '4': '21 de agosto de 2026', '5': '21 de agosto de 2026', '6': '24 de agosto de 2026', '7': '24 de agosto de 2026', '8': '25 de agosto de 2026', '9': '25 de agosto de 2026', bc: '26 de agosto de 2026' },
+          agosto: { '0': '15 de setiembre de 2026', '1': '16 de setiembre de 2026', '2': '17 de setiembre de 2026', '3': '17 de setiembre de 2026', '4': '18 de setiembre de 2026', '5': '18 de setiembre de 2026', '6': '21 de setiembre de 2026', '7': '21 de setiembre de 2026', '8': '22 de setiembre de 2026', '9': '22 de setiembre de 2026', bc: '23 de setiembre de 2026' },
+          setiembre: { '0': '16 de octubre de 2026', '1': '19 de octubre de 2026', '2': '20 de octubre de 2026', '3': '20 de octubre de 2026', '4': '21 de octubre de 2026', '5': '21 de octubre de 2026', '6': '22 de octubre de 2026', '7': '22 de octubre de 2026', '8': '23 de octubre de 2026', '9': '23 de octubre de 2026', bc: '26 de octubre de 2026' },
+          octubre: { '0': '16 de noviembre de 2026', '1': '17 de noviembre de 2026', '2': '18 de noviembre de 2026', '3': '18 de noviembre de 2026', '4': '19 de noviembre de 2026', '5': '19 de noviembre de 2026', '6': '20 de noviembre de 2026', '7': '20 de noviembre de 2026', '8': '23 de noviembre de 2026', '9': '23 de noviembre de 2026', bc: '24 de noviembre de 2026' },
+          noviembre: { '0': '17 de diciembre de 2026', '1': '18 de diciembre de 2026', '2': '21 de diciembre de 2026', '3': '21 de diciembre de 2026', '4': '22 de diciembre de 2026', '5': '22 de diciembre de 2026', '6': '23 de diciembre de 2026', '7': '23 de diciembre de 2026', '8': '24 de diciembre de 2026', '9': '24 de diciembre de 2026', bc: '28 de diciembre de 2026' },
+          diciembre: { '0': '18 de enero de 2027', '1': '19 de enero de 2027', '2': '20 de enero de 2027', '3': '20 de enero de 2027', '4': '21 de enero de 2027', '5': '21 de enero de 2027', '6': '22 de enero de 2027', '7': '22 de enero de 2027', '8': '25 de enero de 2027', '9': '25 de enero de 2027', bc: '26 de enero de 2027' }
+        },
+        '2027': null
+      };
+
+      const PERIOD_NAMES = {
+        enero: 'Enero', febrero: 'Febrero', marzo: 'Marzo', abril: 'Abril', mayo: 'Mayo', junio: 'Junio',
+        julio: 'Julio', agosto: 'Agosto', setiembre: 'Setiembre', octubre: 'Octubre', noviembre: 'Noviembre', diciembre: 'Diciembre'
+      };
+
+      let cronYear = '2026', cronPeriod = 'diciembre', cronRuc = '0', cronCopiedVal = '';
+      const cronYearBtns = document.querySelectorAll('[data-cron-year]');
+      const cronPeriodSel = document.getElementById('cron-period');
+      const cronRucBtns = document.querySelectorAll('[data-cron-ruc]');
+      const cronPanel = document.getElementById('cron-panel');
+      const cronBadge = document.getElementById('cron-badge');
+      const cronCopy = document.getElementById('cron-copy');
+      const cronMeta = document.getElementById('cron-meta');
+      const cronDate = document.getElementById('cron-date');
+      const cronNotice = document.getElementById('cron-notice');
+
+      const updateCronograma = () => {
+        const schedule = CRONOGRAMA_POR_ANIO[cronYear];
+        const rucLabel = cronRuc === 'bc' ? 'Buenos Contribuyentes' : `RUC terminado en ${cronRuc}`;
+        const pName = PERIOD_NAMES[cronPeriod] || cronPeriod;
+        cronPanel.className = 'tcj-console__right';
+
+        if (!schedule) {
+          cronCopiedVal = '';
+          cronPanel.classList.add('is-cat2');
+          cronBadge.textContent = `Ejercicio ${cronYear}`;
+          cronCopy.hidden = true;
+          cronMeta.hidden = true;
+          cronDate.hidden = true;
+          cronNotice.hidden = false;
+          cronNotice.textContent = 'El cronograma oficial 2027 será publicado por SUNAT a fines de diciembre.';
+          return;
+        }
+
+        const due = schedule[cronPeriod]?.[cronRuc] || '—';
+        cronCopiedVal = due;
+        cronPanel.classList.add('is-cat1');
+        cronBadge.textContent = 'Fecha de vencimiento';
+        cronCopy.hidden = false;
+        cronMeta.hidden = false;
+        cronDate.hidden = false;
+        cronNotice.hidden = true;
+        cronMeta.textContent = `Periodo ${pName} ${cronYear} · ${rucLabel}`;
+        cronDate.textContent = due;
+      };
+
+      cronYearBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          cronYear = btn.getAttribute('data-cron-year');
+          cronYearBtns.forEach((b) => {
+            const act = b === btn;
+            b.classList.toggle('is-active', act);
+            b.setAttribute('aria-checked', String(act));
+          });
+          updateCronograma();
+        });
+      });
+
+      cronPeriodSel.addEventListener('change', (e) => {
+        cronPeriod = e.target.value;
+        updateCronograma();
+      });
+
+      cronRucBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          cronRuc = btn.getAttribute('data-cron-ruc');
+          cronRucBtns.forEach((b) => {
+            const act = b === btn;
+            b.classList.toggle('is-active', act);
+            b.setAttribute('aria-checked', String(act));
+          });
+          updateCronograma();
+        });
+      });
+
+      cronCopy.addEventListener('click', async () => {
+        if (!cronCopiedVal) return;
+        const orig = cronCopy.textContent;
+        try { await navigator.clipboard.writeText(cronCopiedVal); cronCopy.textContent = '¡Copiada!'; } catch { cronCopy.textContent = '¡Copiada!'; }
+        setTimeout(() => { cronCopy.textContent = orig; }, 1200);
+      });
+
+      updateCronograma();
+
+      /* =========================================================
+         SERVICIOS Y CONTACTO: NAVEGACIÓN TRANSVERSAL + DESTELLO
+         ========================================================= */
+      const servContactCard = document.getElementById('serv-contact-card');
+      const servTopicWrap = document.getElementById('serv-topic-wrap');
+      const servTopicName = document.getElementById('serv-topic-name');
+
+      const activateMainTab = (tabKey) => {
+        navTabs.forEach((b) => {
+          const active = b.getAttribute('data-tab') === tabKey;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        Object.entries(mainViews).forEach(([k, el]) => {
+          if (el) el.hidden = k !== tabKey;
+        });
+      };
+
+      const openConsultation = (chosenService) => {
+        if (!servContactCard) return;
+
+        if (mainViews.servicios && mainViews.servicios.hidden) {
+          activateMainTab('servicios');
+        }
+
+        if (servTopicWrap && servTopicName && chosenService) {
+          servTopicName.textContent = chosenService;
+          servTopicWrap.hidden = true;
+          void servTopicWrap.offsetWidth;
+          servTopicWrap.hidden = false;
+        }
+
+        requestAnimationFrame(() => {
+          servContactCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          servContactCard.classList.remove('is-flashing');
+          void servContactCard.offsetWidth;
+          servContactCard.classList.add('is-flashing');
+        });
+      };
+
+      window.tcjOpenConsultation = openConsultation;
+
+      document.querySelectorAll('[data-scroll-contact]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const chosenService =
+            btn.getAttribute('data-service') ||
+            btn.closest('.tcj-serv-card')?.querySelector('.tcj-serv-title')?.textContent.trim() ||
+            '';
+          openConsultation(chosenService);
+        });
+      });
+
+      /* =========================================================
+         TEST DE RÉGIMEN TRIBUTARIO EN 3 PASOS (GUÍA EMPRESARIAL)
+         ========================================================= */
+      const REGIME_RESULTS = {
+        nrus: {
+          title: 'Nuevo RUS (NRUS)',
+          desc: 'Cuota fija mensual de S/ 20 (hasta S/ 5,000) o S/ 50 (hasta S/ 8,000). Sin IGV ni emisión de facturas.'
+        },
+        rer: {
+          title: 'Régimen Especial de Renta (RER)',
+          desc: 'Cuota mensual de 1.5% de renta + 18% de IGV. Sin declaración jurada anual.'
+        },
+        rmt: {
+          title: 'Régimen MYPE Tributario (RMT)',
+          desc: 'Pago a cuenta mensual de 1% (hasta 300 UIT) o 1.5%/coeficiente + 18% de IGV. Renta anual de 10% hasta 15 UIT y 29.5% sobre el exceso.'
+        },
+        rg: {
+          title: 'Régimen General (RG)',
+          desc: 'Sin límite de ingresos. Pago a cuenta mensual de 1.5% o coeficiente + 18% de IGV. Renta anual de 29.5% sobre la utilidad neta.'
+        }
+      };
+
+      const testState = { q1: null, q2: null, q3: null, excluded: false };
+      let currentRecommendedTitle = '';
+
+      const testOptBtns = document.querySelectorAll('[data-test-q]');
+      const testExclWrap = document.getElementById('test-excl-wrap');
+      const testExclBtns = document.querySelectorAll('[data-test-excl]');
+      const testResultBox = document.getElementById('test-result-box');
+      const testEmptyBox = document.getElementById('test-empty-box');
+      const testProgressBadge = document.getElementById('test-progress-badge');
+      const testDoneBox = document.getElementById('test-done-box');
+      const testRegName = document.getElementById('test-reg-name');
+      const testRegDesc = document.getElementById('test-reg-desc');
+      const testResetBtn = document.getElementById('test-reset-btn');
+      const testConsultBtn = document.getElementById('test-consult-btn');
+
+      const computeRecommendedRegime = () => {
+        const { q1, q2, q3, excluded } = testState;
+        if (q2 === 'nolimit') return REGIME_RESULTS.rg;
+        if (q2 === 'a1700uit') return REGIME_RESULTS.rmt;
+        if (q3 === 'boleta') {
+          if (q1 === 'pn' && (q2 === 'm5k' || q2 === 'm8k')) {
+            return REGIME_RESULTS.nrus;
+          }
+          return REGIME_RESULTS.rer;
+        }
+        if (excluded) return REGIME_RESULTS.rmt;
+        return REGIME_RESULTS.rer;
+      };
+
+      const updateTestUI = () => {
+        const needsSubchoice =
+          testState.q3 === 'factura' &&
+          (testState.q2 === 'm5k' || testState.q2 === 'm8k' || testState.q2 === 'a525k' || testState.q2 === null);
+        if (testExclWrap) {
+          testExclWrap.hidden = !needsSubchoice;
+        }
+
+        const answeredCount = [testState.q1, testState.q2, testState.q3].filter(Boolean).length;
+        if (answeredCount < 3) {
+          currentRecommendedTitle = '';
+          testResultBox.classList.remove('is-ready');
+          testEmptyBox.hidden = false;
+          testDoneBox.hidden = true;
+          testProgressBadge.textContent = `${answeredCount} de 3 pasos`;
+          return;
+        }
+
+        const rec = computeRecommendedRegime();
+        currentRecommendedTitle = rec.title;
+        testResultBox.classList.add('is-ready');
+        testEmptyBox.hidden = true;
+        testDoneBox.hidden = false;
+        testRegName.textContent = rec.title;
+        testRegDesc.textContent = rec.desc;
+      };
+
+      testOptBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const qKey = btn.getAttribute('data-test-q');
+          const val = btn.getAttribute('data-test-val');
+          testState[qKey] = val;
+
+          document.querySelectorAll(`[data-test-q="${qKey}"]`).forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-checked', String(active));
+          });
+          updateTestUI();
+        });
+      });
+
+      testExclBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          testState.excluded = btn.getAttribute('data-test-excl') === 'si';
+          testExclBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-checked', String(active));
+          });
+          updateTestUI();
+        });
+      });
+
+      if (testResetBtn) {
+        testResetBtn.addEventListener('click', () => {
+          testState.q1 = null;
+          testState.q2 = null;
+          testState.q3 = null;
+          testState.excluded = false;
+          testOptBtns.forEach((b) => {
+            b.classList.remove('is-active');
+            b.setAttribute('aria-checked', 'false');
+          });
+          testExclBtns.forEach((b) => {
+            const isDefault = b.getAttribute('data-test-excl') === 'no';
+            b.classList.toggle('is-active', isDefault);
+            b.setAttribute('aria-checked', String(isDefault));
+          });
+          updateTestUI();
+        });
+      }
+
+      if (testConsultBtn) {
+        testConsultBtn.addEventListener('click', () => {
+          if (currentRecommendedTitle) {
+            openConsultation(currentRecommendedTitle);
+          }
+        });
+      }
+
+      const initialConsulta = new URLSearchParams(window.location.search).get('consulta');
+      if (initialConsulta) {
+        openConsultation(initialConsulta);
+      }
+    })();
+  </script>
+</body>
+</html>

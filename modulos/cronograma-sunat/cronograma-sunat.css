@@ -1,0 +1,472 @@
+/* =========================================================
+   MÓDULO EJECUTIVO: CRONOGRAMA SUNAT (.tcj-cronograma)
+   100% Encapsulado · Tipografía conectada a estilos/tuconta-theme.css
+   ========================================================= */
+
+@import url("../../estilos/tuconta-theme.css");
+
+body.tcj-cronograma-page {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #f5f6f8;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+  font-family: var(--tcj-font-sans);
+  font-weight: var(--tcj-weight-regular);
+  line-height: var(--tcj-leading-body);
+  color: var(--tcj-ink);
+}
+
+.tcj-cronograma-header {
+  background: linear-gradient(135deg, #0b1320 0%, #132033 56%, #182a42 100%);
+  box-shadow: 0 8px 24px rgba(11, 19, 32, 0.18);
+}
+
+.tcj-cronograma-header::after {
+  content: "";
+  display: block;
+  height: 3.5px;
+  background: var(--tcj-brand-gradient);
+}
+
+.tcj-cronograma-header__inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0.72rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tcj-cronograma-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-decoration: none;
+}
+
+.tcj-cronograma-brand__crest {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.2), rgba(22, 156, 130, 0.12));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.tcj-cronograma-brand__logo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  display: block;
+}
+
+.tcj-cronograma-brand__divider {
+  width: 1px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.tcj-cronograma-brand__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+
+.tcj-cronograma-brand__kicker {
+  font-family: var(--tcj-font-sans);
+  font-size: var(--tcj-size-kicker);
+  font-weight: var(--tcj-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tcj-tracking-kicker);
+  line-height: var(--tcj-leading-none);
+  color: #fbbf24;
+}
+
+.tcj-cronograma-brand__name {
+  font-family: var(--tcj-font-display);
+  font-size: var(--tcj-size-brand);
+  font-weight: var(--tcj-weight-medium);
+  letter-spacing: var(--tcj-tracking-subtitle);
+  line-height: var(--tcj-leading-none);
+  color: #ffffff;
+}
+
+.tcj-cronograma-brand__name em {
+  font-style: italic;
+  font-weight: var(--tcj-weight-regular);
+  color: #34d399;
+}
+
+.tcj-cronograma-back {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-family: var(--tcj-font-sans);
+  font-size: var(--tcj-size-btn);
+  font-weight: var(--tcj-weight-medium);
+  line-height: var(--tcj-leading-snug);
+  padding: 0.45rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Raíz encapsulada */
+.tcj-cronograma {
+  font-family: var(--tcj-font-sans);
+  font-weight: var(--tcj-weight-regular);
+  line-height: var(--tcj-leading-body);
+  padding: 2.35rem 1.25rem 4rem;
+  color: var(--tcj-ink);
+}
+
+.tcj-cronograma *,
+.tcj-cronograma *::before,
+.tcj-cronograma *::after {
+  box-sizing: border-box;
+}
+
+.tcj-cronograma [hidden] {
+  display: none !important;
+}
+
+.tcj-cronograma__wrap {
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+.tcj-cronograma__intro {
+  margin-bottom: 1.5rem;
+}
+
+.tcj-cronograma__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--tcj-font-sans);
+  font-size: var(--tcj-size-kicker);
+  font-weight: var(--tcj-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tcj-tracking-kicker);
+  line-height: var(--tcj-leading-snug);
+  color: var(--tcj-body-ink);
+  margin-bottom: 0.35rem;
+}
+
+.tcj-cronograma__eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--tcj-brand-gradient);
+}
+
+.tcj-cronograma__title {
+  margin: 0;
+  font-family: var(--tcj-font-display);
+  font-size: var(--tcj-size-page-title);
+  font-weight: var(--tcj-weight-medium);
+  line-height: var(--tcj-leading-tight);
+  letter-spacing: var(--tcj-tracking-title);
+  color: var(--tcj-ink);
+}
+
+.tcj-cronograma__subtitle {
+  margin: 0.42rem 0 0;
+  font-family: var(--tcj-font-sans);
+  font-size: var(--tcj-size-body);
+  font-weight: var(--tcj-weight-regular);
+  line-height: var(--tcj-leading-snug);
+  color: var(--tcj-muted);
+}
+
+/* Consola ejecutiva de 2 columnas */
+.tcj-cronograma__console {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  background: #ffffff;
+  border: 1px solid var(--tcj-border);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--tcj-shadow-console);
+}
+
+.tcj-cronograma__console::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--tcj-brand-gradient);
+  z-index: 2;
+}
+
+.tcj-cronograma__controls {
+  padding: 2.15rem 2.1rem 2.3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.45rem;
+}
+
+.tcj-cronograma__top-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.15rem;
+  align-items: end;
+}
+
+.tcj-cronograma__group {
+  display: flex;
+  flex-direction: column;
+}
+
+.tcj-cronograma__label {
+  display: block;
+  font-family: var(--tcj-font-sans);
+  font-size: var(--tcj-size-caption);
+  font-weight: var(--tcj-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tcj-tracking-wide);
+  line-height: var(--tcj-leading-snug);
+  color: var(--tcj-body-ink);
+  margin-bottom: 0.52rem;
+}
+
+/* Selector de Año (2026 / 2027) */
+.tcj-cronograma__year-toggle {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(84px, 1fr));
+  gap: 4px;
+  padding: 4px;
+  background: #f1f5f9;
+  border: 1px solid var(--tcj-border);
+  border-radius: 12px;
+}
+
+.tcj-cronograma__year-btn {
+  border: none;
+  background: transparent;
+  color: var(--tcj-muted);
+  font-family: var(--tcj-font-numeric);
+  font-size: var(--tcj-size-body);
+  font-weight: var(--tcj-weight-medium);
+  line-height: var(--tcj-leading-snug);
+  padding: 0.5rem 1.1rem;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-variant-numeric: tabular-nums;
+}
+
+.tcj-cronograma__year-btn:hover {
+  color: var(--tcj-ink);
+}
+
+.tcj-cronograma__year-btn.is-active {
+  background: #ffffff;
+  color: var(--tcj-ink);
+  font-weight: var(--tcj-weight-semibold);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+/* Selector desplegable de Periodo */
+.tcj-cronograma__select-wrap {
+  position: relative;
+}
+
+.tcj-cronograma__select {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  background-color: #f8fafc;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  padding: 0.68rem 2.4rem 0.68rem 0.95rem;
+  font-family: var(--tcj-font-sans);
+  font-size: var(--tcj-size-body);
+  font-weight: var(--tcj-weight-medium);
+  line-height: var(--tcj-leading-snug);
+  color: var(--tcj-ink);
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.tcj-cronograma__select:focus {
+  outline: none;
+  border-color: var(--tcj-teal);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(21, 143, 118, 0.12);
+}
+
+/* Cuadrícula rápida de botones de RUC (0-9 + Buenos Contribuyentes) */
+.tcj-cronograma__ruc-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+}
+
+.tcj-cronograma__ruc-btn {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--tcj-border);
+  background: #f8fafc;
+  color: var(--tcj-slate);
+  font-family: var(--tcj-font-numeric);
+  font-size: var(--tcj-size-subtitle);
+  font-weight: var(--tcj-weight-medium);
+  line-height: var(--tcj-leading-none);
+  min-height: 42px;
+  padding: 0.55rem 0.4rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  font-variant-numeric: tabular-nums;
+}
+
+.tcj-cronograma__ruc-btn:hover {
+  border-color: #cbd5e1;
+  background: #ffffff;
+  color: var(--tcj-ink);
+}
+
+.tcj-cronograma__ruc-btn.is-active {
+  background: #1e293b;
+  border-color: #1e293b;
+  color: #ffffff;
+  font-weight: var(--tcj-weight-semibold);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+}
+
+.tcj-cronograma__ruc-btn.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--tcj-brand-gradient);
+}
+
+.tcj-cronograma__ruc-btn--bc {
+  grid-column: 1 / -1;
+  font-family: var(--tcj-font-sans);
+  font-size: var(--tcj-size-btn);
+  letter-spacing: var(--tcj-tracking-normal);
+  padding: 0.62rem 1rem;
+}
+
+/* Tarjeta derecha de resultado */
+.tcj-cronograma__result {
+  background: linear-gradient(145deg, #111827 0%, #1e293b 100%);
+  color: #ffffff;
+  padding: 2.2rem 2rem 2.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.tcj-cronograma__result.is-ready {
+  box-shadow: inset 4px 0 0 #10b981;
+}
+
+.tcj-cronograma__result.is-pending {
+  background: linear-gradient(145deg, #18181b 0%, #27272a 100%);
+  box-shadow: inset 4px 0 0 #f59e0b;
+}
+
+.tcj-cronograma__result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.tcj-cronograma__badge {
+  font-family: var(--tcj-font-sans);
+  font-size: var(--tcj-size-kicker);
+  font-weight: var(--tcj-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tcj-tracking-wide);
+  line-height: var(--tcj-leading-none);
+  padding: 0.34rem 0.74rem;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+}
+
+.tcj-cronograma__result.is-pending .tcj-cronograma__badge {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fde68a;
+}
+
+.tcj-cronograma__copy {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-family: var(--tcj-font-sans);
+  font-size: var(--tcj-size-caption);
+  font-weight: var(--tcj-weight-medium);
+  line-height: var(--tcj-leading-none);
+  padding: 0.3rem 0.68rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.tcj-cronograma__copy:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.tcj-cronograma__meta {
+  display: block;
+  font-family: var(--tcj-font-sans);
+  font-size: var(--tcj-size-body-sm);
+  font-weight: var(--tcj-weight-regular);
+  line-height: var(--tcj-leading-snug);
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 0.48rem;
+}
+
+.tcj-cronograma__date {
+  display: block;
+  font-family: var(--tcj-font-display);
+  font-size: var(--tcj-size-page-title);
+  font-weight: var(--tcj-weight-medium);
+  line-height: var(--tcj-leading-tight);
+  letter-spacing: var(--tcj-tracking-title);
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.tcj-cronograma__notice {
+  margin: 0;
+  font-family: var(--tcj-font-sans);
+  font-size: var(--tcj-size-body);
+  font-weight: var(--tcj-weight-regular);
+  line-height: var(--tcj-leading-body);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+@media (max-width: 820px) {
+  .tcj-cronograma__console {
+    grid-template-columns: 1fr;
+  }
+
+  .tcj-cronograma__top-row {
+    grid-template-columns: 1fr;
+  }
+
+  .tcj-cronograma__controls,
+  .tcj-cronograma__result {
+    padding: 1.65rem 1.4rem 1.8rem;
+  }
+}

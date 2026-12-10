@@ -1,0 +1,135 @@
+/* =========================================================
+   MÓDULO: NAVBAR LOGO CORPORATIVO INTEGRADO (.tcj-nav-brand)
+   Integra el sello circular transparente dentro de un medallón arquitectónico.
+   Tipografía 100% conectada a estilos/tuconta-theme.css
+   ========================================================= */
+
+@import url("../../estilos/tuconta-theme.css");
+
+.tcj-nav-brand {
+  --tcj-navy: #0a2240;
+  --tcj-blue: #0f4c97;
+  --tcj-teal: #2d9d85;
+  --tcj-gold: #e5a91a;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-right: auto;
+  padding: 0.3rem 0.75rem 0.3rem 0.25rem;
+  text-decoration: none;
+  font-family: var(--tcj-font-sans);
+  flex-shrink: 0;
+  box-sizing: border-box;
+  transition: transform 0.2s ease;
+}
+
+.tcj-nav-brand *,
+.tcj-nav-brand *::before,
+.tcj-nav-brand *::after {
+  box-sizing: border-box;
+}
+
+.tcj-nav-brand:hover {
+  transform: translateY(-1px);
+}
+
+/* Medallón arquitectónico que integra el emblema circular al header */
+.tcj-nav-brand__crest {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.22), rgba(15, 76, 151, 0.08));
+  box-shadow:
+    0 6px 16px rgba(7, 25, 47, 0.24),
+    0 0 0 1px rgba(255, 255, 255, 0.22),
+    inset 0 1px 2px rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+
+/* Logo circular intacto: proporción 1:1 exacta, sin recortes internos ni filtros de color */
+.tcj-nav-brand__logo {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  display: block;
+}
+
+.tcj-nav-brand__divider {
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(180deg, transparent, rgba(148, 163, 184, 0.45), transparent);
+}
+
+.tcj-nav-brand__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+
+.tcj-nav-brand__kicker {
+  font-family: var(--tcj-font-sans);
+  font-size: var(--tcj-size-kicker);
+  font-weight: var(--tcj-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tcj-tracking-kicker);
+  line-height: var(--tcj-leading-none);
+  color: var(--tcj-gold);
+}
+
+.tcj-nav-brand__title {
+  font-family: var(--tcj-font-display);
+  font-size: var(--tcj-size-brand);
+  font-weight: var(--tcj-weight-medium);
+  letter-spacing: var(--tcj-tracking-subtitle);
+  color: #ffffff;
+  line-height: var(--tcj-leading-none);
+  white-space: nowrap;
+}
+
+.tcj-nav-brand__title em {
+  font-style: italic;
+  color: #5eead4;
+  font-weight: var(--tcj-weight-regular);
+}
+
+/* Soporte automático si la navbar existente tiene fondo claro */
+.tcj-nav-brand--light .tcj-nav-brand__kicker {
+  color: var(--tcj-blue);
+}
+
+.tcj-nav-brand--light .tcj-nav-brand__title {
+  color: var(--tcj-navy);
+}
+
+.tcj-nav-brand--light .tcj-nav-brand__title em {
+  color: var(--tcj-teal);
+}
+
+@media (max-width: 640px) {
+  .tcj-nav-brand {
+    gap: 0.65rem;
+  }
+
+  .tcj-nav-brand__crest {
+    width: 48px;
+    height: 48px;
+  }
+
+  .tcj-nav-brand__logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .tcj-nav-brand__divider {
+    height: 26px;
+  }
+
+  .tcj-nav-brand__title {
+    font-size: var(--tcj-size-subtitle);
+  }
+}
